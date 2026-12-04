@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#152238">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>KHAO GALI Owner</title>
 <style>
 :root{--navy:#152238;--blue:#2457a7;--bg:#f3f5f8;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e8ef;--green:#16845b;--red:#c43d3d}
@@ -175,5 +181,13 @@ $('restoreBackup').onclick=()=>{let f=$('restoreFile').files[0];if(!f)return ale
 initInputs();
 ['chandan','kuldeep','ramsamujh','bhuwan pan','pravin helper','kul bahadur','vikram','lalit','pravin','sohan','vikas'].forEach(n=>{if(!db.employees.some(e=>e.name.toLowerCase()===n))db.employees.push({name:n,dept:'',salary:0,adv1:0,adv2:0,deduct:0,extra:0,attendance:{}})});
 renderAll();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .catch(err => console.error("Service worker registration failed:", err));
+  });
+}
 </script>
 </body></html>
