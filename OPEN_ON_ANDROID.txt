@@ -1,0 +1,14 @@
+KHAO GALI OWNER APP - ANDROID OPENING INSTRUCTIONS
+
+1. Download KHAO_GALI_OWNER_APP_PACKAGE.zip from ChatGPT.
+2. Open the Android Files / File Manager app.
+3. Go to Downloads and extract the ZIP.
+4. Open the extracted KHAO_GALI_APP_PACKAGE folder.
+5. Tap index.html.
+6. If Android asks which app to use, choose Chrome (or another web browser), not a text editor or code viewer.
+7. In Chrome, use the browser menu > Add to Home screen (if available) for a home-screen shortcut.
+
+Important:
+- This is a browser-based prototype, not an APK and not yet a cloud-synced multi-device app.
+- Data is stored in that browser on that device. Clearing browser site data may erase it.
+- Export/backup data regularly from inside the app if that option is available.
