@@ -27,6 +27,10 @@ input[type=checkbox]{width:auto}button{font:inherit;cursor:pointer}.btn{border:0
 .pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9f4f0;color:#086448;font-size:12px;font-weight:700}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.muted{color:var(--muted)}.right{text-align:right}.danger{color:#a22}.hidden{display:none!important}
 @media(max-width:600px){header{padding:15px}main{padding:12px}nav{top:67px}.card,.panel{padding:13px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:19px}}
+
+.sale-entry-grid{min-width:760px;width:100%;table-layout:fixed}
+.sale-entry-grid th,.sale-entry-grid td{min-width:135px}
+.sale-entry-grid input{width:100%;min-width:110px;box-sizing:border-box}
 </style></head>
 <body>
 <header><h1>KHÃO GALI · OWNER</h1><small>Restaurant Management • Single App • Sector 60 Gurugram</small></header>
@@ -56,11 +60,13 @@ input[type=checkbox]{width:auto}button{font:inherit;cursor:pointer}.btn{border:0
 <section id="stock" class="view"><h2>Stock Register</h2><p class="sub">20 purchase lines, opening stock, 4 items ki date-wise sale entry aur automatic closing stock</p>
 <div class="panel"><b>Purchase Entry — ek saath 20 lines</b><div class="tablewrap"><table id="purchaseInputTable"></table></div><div class="actions"><button class="btn blue" id="saveBulkPurchases">Save All Purchase Lines</button><button class="btn gray" id="clearPurchaseLines">Clear Lines</button></div><div class="tablewrap"><table id="purchaseTable"></table></div></div>
 <div class="panel"><b>Opening Stock Entry</b><div class="formgrid"><div><label>Item Name</label><input id="openingItem" placeholder="e.g. Coke"></div><div><label>Opening Qty</label><input id="openingQty" type="number" step="0.01"></div><div><label>Unit</label><input id="openingUnit" placeholder="pcs / kg / bottle"></div></div><button class="btn blue" id="saveOpeningStock">Save Opening Stock</button><div class="tablewrap"><table id="openingStockTable"></table></div></div>
-<div class="panel"><b>Daily Sale Entry — 4 items side-by-side</b><div class="formgrid"><div><label>Date</label><input type="date" id="sDate"></div>
-<div><label>Item 1</label><input id="saleItem1" placeholder="Item name"></div><div><label>Sale Qty 1</label><input id="saleQty1" type="number" step="0.01"></div>
-<div><label>Item 2</label><input id="saleItem2" placeholder="Item name"></div><div><label>Sale Qty 2</label><input id="saleQty2" type="number" step="0.01"></div>
-<div><label>Item 3</label><input id="saleItem3" placeholder="Item name"></div><div><label>Sale Qty 3</label><input id="saleQty3" type="number" step="0.01"></div>
-<div><label>Item 4</label><input id="saleItem4" placeholder="Item name"></div><div><label>Sale Qty 4</label><input id="saleQty4" type="number" step="0.01"></div></div>
+<div class="panel"><b>Daily Sale Entry — one date, four items in one row</b><p class="sub">Date select karein aur Phirni, Coke, Water, Kulfi ki sale ek hi line mein enter karein. Table ko zarurat par right-left swipe karein.</p>
+<div class="tablewrap"><table class="sale-entry-grid"><thead><tr><th>Date</th><th>Phirni Qty</th><th>Coke Qty</th><th>Water Qty</th><th>Kulfi Qty</th></tr></thead>
+<tbody><tr><td><input type="date" id="sDate"></td>
+<td><input id="saleQty1" type="number" min="0" step="0.01" placeholder="Qty"><input id="saleItem1" type="hidden" value="Phirni"></td>
+<td><input id="saleQty2" type="number" min="0" step="0.01" placeholder="Qty"><input id="saleItem2" type="hidden" value="Coke"></td>
+<td><input id="saleQty3" type="number" min="0" step="0.01" placeholder="Qty"><input id="saleItem3" type="hidden" value="Water"></td>
+<td><input id="saleQty4" type="number" min="0" step="0.01" placeholder="Qty"><input id="saleItem4" type="hidden" value="Kulfi"></td></tr></tbody></table></div>
 <button class="btn blue" id="addStockSale">Save Daily Sale</button><div class="tablewrap"><table id="stockSaleTable"></table></div></div>
 <div class="panel"><b>Item-wise Stock Summary</b><div class="tablewrap"><table id="stockSummary"></table></div></div>
 <div class="note">Closing Stock = Opening Stock + Total Purchase Qty − Total Sale Qty. Item ka naam har jagah ek jaisa rakhein. Purani purchase aur sale entries bhi safe rahengi.</div></section>
