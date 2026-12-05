@@ -340,5 +340,5 @@ document.getElementById('clearAll').onclick=()=>{if(confirm('Kya aap sach mein s
 function renderAll(){renderDash();renderCash();renderStock();renderStaff();renderExpenses();renderCogs();renderReports()}
 for(let id of ['cDate','pDate','sDate','xDate','attDate','crDate'])if(document.getElementById(id))set(id,today());
 set('cDate',today());renderAll();renderUserAccess();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=3').catch(console.error))}
 </script></body></html>
