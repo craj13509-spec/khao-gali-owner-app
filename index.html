@@ -1,193 +1,132 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#152238">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>KHAO GALI Owner</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10263d"><meta name="description" content="Khao Gali Owner Management">
+<link rel="manifest" href="manifest.webmanifest">
+<title>KHAO GALI • Owner</title>
 <style>
-:root{--navy:#152238;--blue:#2457a7;--bg:#f3f5f8;--card:#fff;--ink:#182230;--muted:#667085;--line:#e4e8ef;--green:#16845b;--red:#c43d3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--navy);color:#fff;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-header .top{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:19px;margin:0}header small{color:#cbd5e1}
-nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:66px;z-index:4}
-nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;color:var(--ink);font-weight:600}
-nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
-main{max-width:1200px;margin:auto;padding:14px}.view{display:none}.view.active{display:block}
-h2{font-size:18px;margin:8px 0 12px}.sub{color:var(--muted);font-size:12px;margin-top:-7px;margin-bottom:12px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px;box-shadow:0 1px 2px #00000008}
-.metric{font-size:22px;font-weight:750;margin-top:4px}.muted{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
-.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1}.field label{font-size:12px;color:var(--muted);font-weight:650}
-input,select,textarea{font:inherit;border:1px solid #cfd6e1;border-radius:8px;padding:9px;background:#fff;color:var(--ink);min-width:0;width:100%}
-button.primary,button.secondary,button.danger{border:0;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer}
-button.primary{background:var(--blue);color:#fff}button.secondary{background:#eaf0fa;color:#23477e}button.danger{background:#fff0f0;color:#a52e2e}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px;margin-top:10px;background:#fff}
-table{border-collapse:collapse;width:100%;min-width:720px;font-size:12px}th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f7f9fc;position:sticky;top:0}td input,td select{min-width:75px;padding:6px;font-size:12px}
-.note{background:#fff8e8;border:1px solid #f1d89a;padding:10px;border-radius:9px;color:#765514;font-size:12px;margin-bottom:12px}
-.hidden{display:none!important}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#edf2fa;color:#31517c;font-size:11px}
-hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-@media(min-width:760px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding:22px}nav{justify-content:center}}
-</style>
-</head>
+:root{--navy:#10263d;--green:#00785d;--blue:#1768b5;--bg:#f3f5f8;--card:#fff;--ink:#17212b;--muted:#687789;--line:#dce2e8;--gold:#fff5d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:white;padding:18px 16px;position:sticky;top:0;z-index:5}header h1{margin:0;font-size:23px;letter-spacing:1px}header small{color:#c8d8e5}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:72px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:24px;padding:11px 16px;font-weight:700;color:#263442}
+nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+main{max-width:1200px;margin:auto;padding:16px}.view{display:none}.view.active{display:block}
+h2{font-size:21px;margin:8px 0 5px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 7px #13263d08}
+.metric small{display:block;color:var(--muted);font-weight:600}.metric strong{display:block;font-size:24px;margin-top:6px}
+label{font-size:13px;color:#596879;font-weight:700;display:block;margin-bottom:5px}
+input,select,textarea{font:inherit;border:1px solid #cbd4dd;border-radius:10px;padding:11px;width:100%;background:#fff;color:#152230;min-width:0}
+input[type=checkbox]{width:auto}button{font:inherit;cursor:pointer}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;background:var(--green);color:#fff}.btn.blue{background:var(--blue)}.btn.gray{background:#e9eef3;color:#223}.btn.red{background:#b33b36}.btn.small{padding:7px 10px;font-size:12px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:720px;background:#fff;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f0f4f7;position:sticky;top:0}td input,td select{padding:7px;min-width:72px}
+.note{background:var(--gold);border:1px solid #f0dfac;border-radius:12px;padding:12px;color:#654f1b;font-size:13px;margin:12px 0}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#e9f4f0;color:#086448;font-size:12px;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.muted{color:var(--muted)}.right{text-align:right}.danger{color:#a22}.hidden{display:none!important}
+@media(max-width:600px){header{padding:15px}main{padding:12px}nav{top:67px}.card,.panel{padding:13px}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:19px}}
+</style></head>
 <body>
-<header><div class="top"><div><h1>KHAO GALI · OWNER</h1><small>Restaurant Management — Single App</small></div><span class="pill">Version 1</span></div></header>
+<header><h1>KHÃO GALI · OWNER</h1><small>Restaurant Management • Single App • Sector 60 Gurugram</small></header>
 <nav id="nav">
-<button class="active" data-view="home">Dashboard</button><button data-view="cash">Daily Cash & MTD</button><button data-view="stock">Stock Register</button><button data-view="staff">Attendance & Salary</button><button data-view="expense">Expenses</button><button data-view="cogs">COGS</button><button data-view="reports">Reports</button><button data-view="backup">Backup</button>
+<button data-page="home" class="active">Dashboard</button><button data-page="cash">Daily Cash & MTD</button><button data-page="stock">Stock Register</button><button data-page="staff">Attendance & Salary</button><button data-page="expenses">Expenses</button><button data-page="cogs">COGS</button><button data-page="reports">Reports</button><button data-page="backup">Backup</button>
 </nav>
 <main>
-<section id="home" class="view active">
-<h2>Owner Dashboard</h2><p class="sub">Ek hi jagah par daily operations aur reports</p>
-<div class="cards">
-<div class="card"><div class="muted">Aaj ki total sale</div><div class="metric" id="dSale">₹0</div></div>
-<div class="card"><div class="muted">Aaj ka closing cash</div><div class="metric" id="dCash">₹0</div></div>
-<div class="card"><div class="muted">Is mahine ki sale (MTD)</div><div class="metric" id="mSale">₹0</div></div>
-<div class="card"><div class="muted">Expense (MTD)</div><div class="metric" id="mExp">₹0</div></div>
-</div>
-<div class="panel"><b>Quick note</b><p class="muted">Pehle date select karke Daily Cash entry karein. Stock, staff attendance aur expenses apne alag sections mein isi app ke andar save honge.</p><span class="pill">Manual entry · Mobile friendly</span></div>
-<div class="note">Zaroori: Abhi data isi browser/device mein save hota hai. Phone change ya browser data clear hone se pehle Backup section se JSON backup download karein. Abhi cloud sync, multi-device sync aur secure owner login enabled nahi hain.</div>
-</section>
+<section id="home" class="view active"><h2>Business Overview</h2><p class="sub">Daily operations aur monthly reports ek jagah</p>
+<div class="formgrid"><div><label>Report Date</label><input type="date" id="dashDate"></div><div style="align-self:end"><button class="btn" id="refreshDash">Refresh Dashboard</button></div></div>
+<div class="grid" id="dashMetrics"></div>
+<div class="panel"><b>Quick Entry</b><div class="actions"><button class="btn" data-go="cash">＋ Add Sale / Cash</button><button class="btn" data-go="expenses">＋ Add Expense</button><button class="btn blue" data-go="stock">＋ Add Purchase / Stock</button><button class="btn blue" data-go="staff">Attendance</button></div></div>
+<div class="note">Data is currently saved in this browser on this device. Use Backup regularly. This version is not cloud-synced and does not yet have an online owner login.</div></section>
 
-<section id="cash" class="view">
-<h2>Daily Cash & MTD Report</h2><p class="sub">Workbook ke hisaab se Swiggy/Zomato sale alag MTD columns mein rahegi.</p>
-<div class="panel">
-<div class="row">
-<div class="field"><label>Date</label><input type="date" id="cashDate"></div>
-<div class="field"><label>Opening Balance</label><input type="number" id="opening" value="0"></div>
-<div class="field"><label>Paytm Sale</label><input type="number" id="paytm" value="0"></div>
-<div class="field"><label>Card Sale</label><input type="number" id="card" value="0"></div>
-<div class="field"><label>Cash Sale</label><input type="number" id="cashSale" value="0"></div>
-<div class="field"><label>Swiggy Sale</label><input type="number" id="swiggy" value="0"></div>
-<div class="field"><label>Zomato Sale</label><input type="number" id="zomato" value="0"></div>
-<div class="field"><label>Pending Bills</label><input type="number" id="pending" value="0"></div>
-<div class="field"><label>Purchase</label><input type="number" id="purchase" value="0"></div>
-<div class="field"><label>Cash Purchase</label><input type="number" id="cashPurchase" value="0"></div>
-<div class="field"><label>Vendor Cash Payment</label><input type="number" id="vendorPay" value="0"></div>
-<div class="field"><label>Salary / Tip / Commission</label><input type="number" id="salaryTip" value="0"></div>
-</div>
-<div class="row" style="margin-top:10px">
-<div class="field"><label>Cash Expense (Expenses section se auto total)</label><input id="cashExpense" type="number" value="0" readonly></div>
-<div class="field"><label>Total Cash</label><input id="totalCash" readonly></div>
-<div class="field"><label>Closing Cash</label><input id="closingCash" readonly></div>
-<div class="field"><label>Actual Sale*</label><input id="actualSale" readonly></div>
-</div>
-<div class="actions"><button class="primary" id="saveCash">Save / Update Daily Entry</button><button class="secondary" id="clearCash">Clear fields</button></div>
-<p class="sub">*Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills (online aggregators alag dikhte hain).</p>
-</div>
-<div class="cards">
-<div class="card"><div class="muted">MTD SALE</div><div class="metric" id="mtSale">₹0</div></div><div class="card"><div class="muted">MTD PURCHASE</div><div class="metric" id="mtPurchase">₹0</div></div><div class="card"><div class="muted">MTD CASH EXPENSE</div><div class="metric" id="mtExpense">₹0</div></div><div class="card"><div class="muted">MTD SALARY/TIP</div><div class="metric" id="mtSalary">₹0</div></div>
-<div class="card"><div class="muted">MTD SWIGGY</div><div class="metric" id="mtSwiggy">₹0</div></div><div class="card"><div class="muted">MTD ZOMATO</div><div class="metric" id="mtZomato">₹0</div></div>
-</div>
-<div class="tablewrap"><table id="cashTable"><thead><tr><th>Date</th><th>Opening</th><th>Paytm</th><th>Card</th><th>Cash Sale</th><th>Swiggy</th><th>Zomato</th><th>Pending</th><th>Actual Sale</th><th>Purchase</th><th>Cash Purchase</th><th>Vendor Payment</th><th>Cash Expense</th><th>Salary/Tip</th><th>Total Cash</th><th>Closing Cash</th><th></th></tr></thead><tbody></tbody></table></div>
-</section>
+<section id="cash" class="view"><h2>Daily Cash & MTD Report</h2><p class="sub">Daily entry aur workbook ke hisaab se MTD calculation</p>
+<div class="panel"><b>Daily Entry</b><div class="formgrid">
+<div><label>Date</label><input type="date" id="cDate"></div><div><label>Opening Balance</label><input type="number" id="cOpening" value="0"></div>
+<div><label>Paytm Sale</label><input type="number" id="cPaytm" value="0"></div><div><label>Card Sale</label><input type="number" id="cCard" value="0"></div>
+<div><label>Cash Sale</label><input type="number" id="cCash" value="0"></div><div><label>Swiggy Sale</label><input type="number" id="cSwiggy" value="0"></div>
+<div><label>Zomato Sale</label><input type="number" id="cZomato" value="0"></div><div><label>Pending Bills</label><input type="number" id="cPending" value="0"></div>
+<div><label>Purchase</label><input type="number" id="cPurchase" value="0"></div><div><label>Cash Purchase</label><input type="number" id="cCashPurchase" value="0"></div>
+<div><label>Vendor Cash Payment</label><input type="number" id="cVendor" value="0"></div><div><label>Cash Expense (auto from Expenses)</label><input type="number" id="cExpense" value="0"></div>
+<div><label>Salary / Tip / Commission</label><input type="number" id="cSalary" value="0"></div></div>
+<div class="grid" id="cashPreview"></div><div class="actions"><button class="btn" id="saveCash">Save / Update Daily Entry</button><button class="btn gray" id="clearCash">Clear Form</button></div>
+</div><div class="panel"><b>Daily Records</b><div class="tablewrap"><table id="cashTable"></table></div></div><div class="panel"><b>MTD Report</b><div class="grid" id="mtdMetrics"></div></div>
+<div class="note">Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills; Swiggy/Zomato alag dikhte hain. Total Cash = Opening + Cash Sale. Closing Cash = Total Cash − Cash Purchase − Vendor Cash Payment − Cash Expense − Salary/Tip/Commission.</div></section>
 
-<section id="stock" class="view">
-<h2>Stock Register</h2><p class="sub">Purchase entry aur date-wise sale deduction; closing stock item ke saamne.</p>
-<div class="panel"><h3>Purchase Entry</h3><div class="row"><div class="field"><label>Date</label><input type="date" id="pDate"></div><div class="field"><label>Item</label><input id="pItem" placeholder="Item name"></div><div class="field"><label>Purchase Qty</label><input type="number" id="pQty" step="0.01"></div><div class="field"><label>Unit</label><input id="pUnit" placeholder="pcs / kg / bottle"></div><button class="primary" id="addPurchase">Add Purchase</button></div>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Purchase Qty</th><th>Unit</th><th></th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
-<div class="panel"><h3>Daily Sale Entry</h3><div class="row"><div class="field"><label>Date</label><input type="date" id="sDate"></div><div class="field"><label>Item</label><input id="sItem" placeholder="Item name"></div><div class="field"><label>Sale Qty</label><input type="number" id="sQty" step="0.01"></div><button class="primary" id="addSale">Add Sale</button></div>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Item</th><th>Sale Qty</th><th></th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
-<div class="panel"><h3>Closing Stock Summary</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Total Purchase</th><th>Total Sale</th><th>Closing Stock</th><th>Unit</th></tr></thead><tbody id="stockSummary"></tbody></table></div></div>
-</section>
+<section id="stock" class="view"><h2>Stock Register</h2><p class="sub">Purchase entry, date-wise item sale aur automatic closing stock</p>
+<div class="panel"><b>Purchase Entry (20 rows tak)</b><div class="formgrid"><div><label>Date</label><input type="date" id="pDate"></div><div><label>Item Name</label><input id="pItem" placeholder="e.g. Coke"></div><div><label>Purchase Qty</label><input type="number" id="pQty" step="0.01"></div><div><label>Unit</label><input id="pUnit" placeholder="pcs / kg / bottle"></div></div><button class="btn blue" id="addPurchase">Add Purchase</button><div class="tablewrap"><table id="purchaseTable"></table></div></div>
+<div class="panel"><b>Daily Sale Entry</b><div class="formgrid"><div><label>Date</label><input type="date" id="sDate"></div><div><label>Item</label><input id="sItem" placeholder="Item name"></div><div><label>Sale Qty</label><input type="number" id="sQty" step="0.01"></div></div><button class="btn blue" id="addStockSale">Add Sale</button><div class="tablewrap"><table id="stockSaleTable"></table></div></div>
+<div class="panel"><b>Item-wise Stock Summary</b><div class="tablewrap"><table id="stockSummary"></table></div></div>
+<div class="note">Closing Stock = Opening Stock (agar set kiya ho) + Total Purchase Qty − Total Sale Qty. Item ka naam har jagah same likhein.</div></section>
 
-<section id="staff" class="view">
-<h2>Attendance & Salary</h2><p class="sub">P = Present, A = Absent, H = Half Day, WO = Weekly Off. Extra Days salary employee ki monthly salary se calculate hogi.</p>
-<div class="panel"><div class="row"><div class="field"><label>Month</label><input type="month" id="salaryMonth"></div><div class="field"><label>Salary divisor (default 30)</label><input type="number" id="salaryDivisor" value="30" min="1"></div></div>
-<hr><h3>Add / Update Employee</h3><div class="row"><div class="field"><label>Employee Name</label><input id="empName" placeholder="Name"></div><div class="field"><label>Department</label><input id="empDept" placeholder="Kitchen / Service"></div><div class="field"><label>Monthly Salary</label><input id="empSalary" type="number" placeholder="₹"></div><div class="field"><label>Advance 1</label><input id="adv1" type="number" value="0"></div><div class="field"><label>Advance 2</label><input id="adv2" type="number" value="0"></div><div class="field"><label>Other Deduction</label><input id="deduct" type="number" value="0"></div><div class="field"><label>Extra Days</label><input id="extraDays" type="number" value="0"></div><button class="primary" id="addEmployee">Save Employee</button></div></div>
-<div class="panel"><h3>Employee Attendance & Salary</h3><p class="sub">Employee ke naam par Attendance kholen aur har date ka status select karein.</p><div class="tablewrap"><table><thead><tr><th>Name</th><th>Dept.</th><th>Salary</th><th>Present</th><th>Absent</th><th>Half Day</th><th>WO</th><th>Payable Days</th><th>Extra Days Amt.</th><th>Gross Pay</th><th>Advance</th><th>Deduction</th><th>Net Salary</th><th>Attendance</th><th></th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
-<div class="panel hidden" id="attendancePanel"><div class="row"><h3 id="attendanceTitle" style="flex:1">Attendance</h3><button class="secondary" id="closeAttendance">Close</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div></div>
-</section>
+<section id="staff" class="view"><h2>Monthly Attendance & Automatic Salary</h2><p class="sub">P = Present, A = Absent, H = Half Day, WO = Weekly Off</p>
+<div class="panel"><div class="formgrid"><div><label>Salary Month</label><input type="month" id="staffMonth"></div><div><label>Salary Divisor</label><input type="number" id="salaryDivisor" value="30"></div></div>
+<div class="formgrid"><div><label>Employee Name</label><input id="eName" placeholder="Employee name"></div><div><label>Department</label><select id="eDept"><option>Kitchen</option><option>Service</option><option>Cashier</option><option>Management</option><option>Other</option></select></div><div><label>Monthly Salary</label><input type="number" id="eSalary"></div><div><label>Advance 1</label><input type="number" id="eAdv1" value="0"></div><div><label>Advance 2</label><input type="number" id="eAdv2" value="0"></div><div><label>Other Deduction</label><input type="number" id="eDeduct" value="0"></div><div><label>Extra Days</label><input type="number" id="eExtra" value="0"></div></div><button class="btn" id="addEmployee">Add Employee</button>
+<div class="tablewrap"><table id="staffTable"></table></div></div>
+<div class="panel"><b>Employee Attendance</b><div class="formgrid"><div><label>Select Employee</label><select id="attEmployee"></select></div><div><label>Attendance Date</label><input type="date" id="attDate"></div><div><label>Status</label><select id="attStatus"><option value="P">P - Present</option><option value="A">A - Absent</option><option value="H">H - Half Day</option><option value="WO">WO - Weekly Off</option></select></div></div><button class="btn blue" id="saveAttendance">Save Attendance</button><div class="tablewrap"><table id="attendanceTable"></table></div></div>
+<div class="panel"><b>Department Summary</b><div class="tablewrap"><table id="deptTable"></table></div></div>
+<div class="note">Basic Pay = Monthly Salary ÷ Salary Divisor × (Present + Half Day × 0.5). Extra Days Amount = Monthly Salary ÷ Salary Divisor × Extra Days. Net Salary = Basic Pay + Extra Days Amount − Advance 1 − Advance 2 − Other Deduction. WO paid days mein count nahi hota.</div></section>
 
-<section id="expense" class="view">
-<h2>Expense Register</h2><p class="sub">Har expense alag line mein add karein; date-wise total Daily Cash mein auto link hoga.</p>
-<div class="panel"><div class="row"><div class="field"><label>Date</label><input type="date" id="eDate"></div><div class="field"><label>Expense Name</label><input id="eName" placeholder="Kiraya / Safai / Kura"></div><div class="field"><label>Amount</label><input type="number" id="eAmount"></div><div class="field"><label>Payment Mode</label><select id="eMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div><button class="primary" id="addExpense">Add Expense</button></div></div>
-<div class="cards"><div class="card"><div class="muted">Selected month expenses</div><div class="metric" id="expenseTotal">₹0</div></div><div class="card"><div class="muted">Cash expenses</div><div class="metric" id="expenseCashTotal">₹0</div></div></div>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th><th>Mode</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table></div>
-</section>
+<section id="expenses" class="view"><h2>Expense Register</h2><p class="sub">Har kharcha alag line mein add karein; date-wise total Cash Report mein reflect hoga</p>
+<div class="panel"><div class="formgrid"><div><label>Date</label><input type="date" id="xDate"></div><div><label>Expense Head</label><input id="xHead" placeholder="Rent / Safai / Kura"></div><div><label>Amount</label><input type="number" id="xAmount"></div><div><label>Payment Mode</label><select id="xMode"><option>Cash</option><option>Online</option><option>Card</option></select></div><div><label>Remarks</label><input id="xRemark"></div></div><button class="btn" id="addExpense">Add Expense</button><div class="tablewrap"><table id="expenseTable"></table></div><div id="expenseTotal" class="muted"></div></div></section>
 
-<section id="cogs" class="view">
-<h2>COGS Calculator</h2><p class="sub">Cost of Goods Sold = Opening Stock + Purchases − Closing Stock.</p>
-<div class="panel"><div class="row"><div class="field"><label>Month</label><input type="month" id="cogsMonth"></div><div class="field"><label>Net Food Sales</label><input type="number" id="foodSales" value="0"></div><div class="field"><label>Opening Stock Value</label><input type="number" id="openingStock" value="0"></div><div class="field"><label>Total Purchases Value</label><input type="number" id="purchaseValue" value="0"></div><div class="field"><label>Closing Stock Value</label><input type="number" id="closingStockValue" value="0"></div></div><div class="cards" style="margin-top:12px"><div class="card"><div class="muted">COGS</div><div class="metric" id="cogsValue">₹0</div></div><div class="card"><div class="muted">COGS %</div><div class="metric" id="cogsPercent">0%</div></div></div><div class="actions"><button class="primary" id="saveCogs">Save COGS Month</button></div></div>
-<div class="tablewrap"><table><thead><tr><th>Month</th><th>Net Food Sales</th><th>Opening</th><th>Purchases</th><th>Closing</th><th>COGS</th><th>COGS %</th></tr></thead><tbody id="cogsRows"></tbody></table></div>
-</section>
+<section id="cogs" class="view"><h2>COGS Report</h2><p class="sub">Opening Stock + Purchases − Closing Stock</p>
+<div class="panel"><div class="formgrid"><div><label>Restaurant</label><input value="KHAO GALI" readonly></div><div><label>Reporting Month</label><input type="month" id="cogsMonth"></div><div><label>Prepared By</label><input id="cogsBy"></div><div><label>Net Food Sales</label><input type="number" id="foodSales" value="0"></div><div><label>Opening Stock Value</label><input type="number" id="openingStockValue" value="0"></div><div><label>Total Purchases Value</label><input type="number" id="purchaseValue" value="0"></div><div><label>Closing Stock Value</label><input type="number" id="closingStockValue" value="0"></div></div><div class="grid" id="cogsResult"></div><button class="btn" id="saveCogs">Save COGS</button></div>
+<div class="panel"><b>Purchase Register (vendor / invoice)</b><div class="formgrid"><div><label>Date</label><input type="date" id="crDate"></div><div><label>Vendor</label><input id="crVendor"></div><div><label>Invoice No.</label><input id="crInvoice"></div><div><label>Category</label><input id="crCategory"></div><div><label>Item</label><input id="crItem"></div><div><label>Amount</label><input type="number" id="crAmount"></div></div><button class="btn blue" id="addCogsPurchase">Add Purchase Record</button><div class="tablewrap"><table id="cogsPurchaseTable"></table></div></div></section>
 
-<section id="reports" class="view">
-<h2>Reports</h2><p class="sub">Selected month ka combined overview.</p>
-<div class="row"><div class="field"><label>Report Month</label><input type="month" id="reportMonth"></div><button class="secondary" id="refreshReports">Refresh</button></div>
-<div class="cards" id="reportCards"></div><div class="panel"><b>Note</b><p class="muted">Detailed cash, stock, staff, expense aur COGS tables apne respective sections mein available hain.</p></div>
-</section>
+<section id="reports" class="view"><h2>Monthly Reports</h2><p class="sub">Month select karke consolidated totals dekhein</p><div class="formgrid"><div><label>Report Month</label><input type="month" id="reportMonth"></div><div style="align-self:end"><button class="btn" id="makeReport">Generate Report</button></div></div><div class="grid" id="reportMetrics"></div><div class="panel"><b>Expense Head Summary</b><div class="tablewrap"><table id="reportExpenseTable"></table></div></div><div class="panel"><b>Salary Summary</b><div class="tablewrap"><table id="reportSalaryTable"></table></div></div></section>
 
-<section id="backup" class="view">
-<h2>Backup & Restore</h2><p class="sub">Data ko JSON file mein download karein aur baad mein isi app mein restore karein.</p>
-<div class="panel"><p><b>Backup download</b></p><button class="primary" id="downloadBackup">Download Full Backup</button><hr><p><b>Restore backup</b></p><input type="file" id="restoreFile" accept=".json,application/json"><div class="actions"><button class="secondary" id="restoreBackup">Restore Selected Backup</button></div></div>
-<div class="note">Restore karne par current browser data replace ho jayega. Pehle current backup download kar lena behtar hai.</div>
-</section>
+<section id="backup" class="view"><h2>Data Backup & Restore</h2><p class="sub">Phone change ya browser data clear hone se pehle backup download karein</p><div class="panel"><button class="btn" id="exportBackup">Download Full Backup</button><div class="formgrid"><div><label>Restore Backup JSON</label><input type="file" id="restoreFile" accept=".json,application/json"></div></div><button class="btn blue" id="restoreBackup">Restore Selected Backup</button><div class="note">Restore karne par current device ka app data backup file ke data se replace hoga. Pehle current backup download kar lena.</div><button class="btn red" id="clearAll">Delete All App Data</button></div></section>
 </main>
 <script>
-const KEY='khaoGaliOwnerV1';
-const today=()=>new Date().toISOString().slice(0,10);
-const monthNow=()=>today().slice(0,7);
+const KEY='khao_gali_owner_v2';
+const today=()=>new Date().toISOString().slice(0,10), monthNow=()=>today().slice(0,7), n=v=>Number(v)||0, money=v=>'₹'+Math.round(n(v)).toLocaleString('en-IN');
 let db=load();
-function blank(){return {cash:[],purchases:[],stockSales:[],employees:[],expenses:[],cogs:[]}}
-function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function fresh(){return {cash:[],purchases:[],stockSales:[],employees:[],attendance:[],expenses:[],cogs:{},cogsPurchases:[]}}
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
-const $=id=>document.getElementById(id);
-const num=id=>Number($(id).value)||0;
-const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function sum(a,k){return a.reduce((t,x)=>t+(Number(x[k])||0),0)}
-function cashExpenseFor(d){return sum(db.expenses.filter(x=>x.date===d&&x.mode==='Cash'),'amount')}
-function calcCash(x){let expense=cashExpenseFor(x.date);let total=(+x.opening||0)+(+x.cashSale||0);return {...x,expense,total,closing:total-expense-(+x.cashPurchase||0)-(+x.vendorPay||0)-(+x.salaryTip||0),actual:(+x.paytm||0)+(+x.card||0)+(+x.cashSale||0)+(+x.swiggy||0)+(+x.zomato||0)+(+x.pending||0)}}
-function initInputs(){['cashDate','pDate','sDate','eDate'].forEach(id=>$(id).value=today());['salaryMonth','cogsMonth','reportMonth'].forEach(id=>$(id).value=monthNow())}
-function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));}
-$('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
-function readCash(){return {date:$('cashDate').value,opening:num('opening'),paytm:num('paytm'),card:num('card'),cashSale:num('cashSale'),swiggy:num('swiggy'),zomato:num('zomato'),pending:num('pending'),purchase:num('purchase'),cashPurchase:num('cashPurchase'),vendorPay:num('vendorPay'),salaryTip:num('salaryTip')}}
-function updateCashPreview(){let x=calcCash(readCash());$('cashExpense').value=x.expense;$('totalCash').value=x.total;$('closingCash').value=x.closing;$('actualSale').value=x.actual}
-['cashDate','opening','paytm','card','cashSale','swiggy','zomato','pending','purchase','cashPurchase','vendorPay','salaryTip'].forEach(id=>$(id).addEventListener('input',updateCashPreview));
-$('saveCash').onclick=()=>{let x=readCash();if(!x.date)return alert('Date select karein');let i=db.cash.findIndex(a=>a.date===x.date);i>=0?db.cash[i]=x:db.cash.push(x);save()};
-$('clearCash').onclick=()=>{document.querySelectorAll('#cash input[type=number]').forEach(x=>x.value=0);updateCashPreview()};
-function editCash(d){let x=db.cash.find(a=>a.date===d);if(!x)return;Object.keys({opening:1,paytm:1,card:1,cashSale:1,swiggy:1,zomato:1,pending:1,purchase:1,cashPurchase:1,vendorPay:1,salaryTip:1}).forEach(k=>$(k).value=x[k]||0);$('cashDate').value=x.date;updateCashPreview();show('cash')}
-function renderCash(){let rows=[...db.cash].sort((a,b)=>b.date.localeCompare(a.date));$('cashTable').querySelector('tbody').innerHTML=rows.map(a=>{let x=calcCash(a);return `<tr><td>${esc(x.date)}</td><td>${money(x.opening)}</td><td>${money(x.paytm)}</td><td>${money(x.card)}</td><td>${money(x.cashSale)}</td><td>${money(x.swiggy)}</td><td>${money(x.zomato)}</td><td>${money(x.pending)}</td><td>${money(x.actual)}</td><td>${money(x.purchase)}</td><td>${money(x.cashPurchase)}</td><td>${money(x.vendorPay)}</td><td>${money(x.expense)}</td><td>${money(x.salaryTip)}</td><td>${money(x.total)}</td><td>${money(x.closing)}</td><td><button class="secondary" onclick="editCash('${x.date}')">Edit</button></td></tr>`}).join('');
-let m=monthNow(),a=db.cash.filter(x=>x.date.startsWith(m));$('mtSale').textContent=money(a.reduce((t,x)=>t+x.paytm+x.card+x.cashSale+x.pending,0));$('mtPurchase').textContent=money(a.reduce((t,x)=>t+x.purchase+x.cashPurchase,0));$('mtExpense').textContent=money(a.reduce((t,x)=>t+cashExpenseFor(x.date),0));$('mtSalary').textContent=money(sum(a,'salaryTip'));$('mtSwiggy').textContent=money(sum(a,'swiggy'));$('mtZomato').textContent=money(sum(a,'zomato'))}
-$('addPurchase').onclick=()=>{let x={date:$('pDate').value,item:$('pItem').value.trim(),qty:num('pQty'),unit:$('pUnit').value.trim()};if(!x.item||!x.qty)return alert('Item aur quantity bharein');db.purchases.push(x);$('pItem').value='';$('pQty').value='';save()};
-$('addSale').onclick=()=>{let x={date:$('sDate').value,item:$('sItem').value.trim(),qty:num('sQty')};if(!x.item||!x.qty)return alert('Item aur sale quantity bharein');db.stockSales.push(x);$('sItem').value='';$('sQty').value='';save()};
-function renderStock(){$('purchaseRows').innerHTML=db.purchases.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.item)}</td><td>${x.qty}</td><td>${esc(x.unit)}</td><td><button class="danger" onclick="delRow('purchases',${i})">Delete</button></td></tr>`).join('');$('saleRows').innerHTML=db.stockSales.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.item)}</td><td>${x.qty}</td><td><button class="danger" onclick="delRow('stockSales',${i})">Delete</button></td></tr>`).join('');let names=[...new Set([...db.purchases.map(x=>x.item),...db.stockSales.map(x=>x.item)])];$('stockSummary').innerHTML=names.map(n=>{let p=db.purchases.filter(x=>x.item===n),s=db.stockSales.filter(x=>x.item===n);return `<tr><td>${esc(n)}</td><td>${sum(p,'qty')}</td><td>${sum(s,'qty')}</td><td><b>${sum(p,'qty')-sum(s,'qty')}</b></td><td>${esc(p.find(x=>x.unit)?.unit||'')}</td></tr>`}).join('')}
-function delRow(key,i){if(confirm('Is entry ko delete karein?')){db[key].splice(i,1);save()}}
-$('addExpense').onclick=()=>{let x={date:$('eDate').value,name:$('eName').value.trim(),amount:num('eAmount'),mode:$('eMode').value};if(!x.name||!x.amount)return alert('Expense name aur amount bharein');db.expenses.push(x);$('eName').value='';$('eAmount').value='';save()};
-function renderExpenses(){let m=monthNow(),a=db.expenses.filter(x=>x.date.startsWith(m));$('expenseTotal').textContent=money(sum(a,'amount'));$('expenseCashTotal').textContent=money(sum(a.filter(x=>x.mode==='Cash'),'amount'));$('expenseRows').innerHTML=[...db.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.name)}</td><td>${money(x.amount)}</td><td>${esc(x.mode)}</td><td><button class="danger" onclick="delRow('expenses',${i})">Delete</button></td></tr>`).join('')}
-$('addEmployee').onclick=()=>{let name=$('empName').value.trim();if(!name)return alert('Employee name bharein');let old=db.employees.find(x=>x.name.toLowerCase()===name.toLowerCase());let x={name,dept:$('empDept').value,salary:num('empSalary'),adv1:num('adv1'),adv2:num('adv2'),deduct:num('deduct'),extra:num('extraDays'),attendance:old?.attendance||{}};if(old)Object.assign(old,x);else db.employees.push(x);$('empName').value='';save()};
-function daysInMonth(m){let [y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()}
-function empCalc(e,m){let n=daysInMonth(m),a=e.attendance[m]||{},p=0,ab=0,h=0,wo=0;Object.values(a).forEach(v=>{if(v==='P')p++;else if(v==='A')ab++;else if(v==='H')h++;else if(v==='WO')wo++});let paid=p+h*.5,div=Number($('salaryDivisor').value)||30,basic=(e.salary/div)*paid,extra=(e.salary/div)*(+e.extra||0),gross=basic+extra,adv=(+e.adv1||0)+(+e.adv2||0);return {p,ab,h,wo,paid,basic,extra,gross,adv,net:gross-adv-(+e.deduct||0),n}}
-function renderStaff(){let m=$('salaryMonth').value||monthNow();$('employeeRows').innerHTML=db.employees.map((e,i)=>{let c=empCalc(e,m);return `<tr><td>${esc(e.name)}</td><td>${esc(e.dept)}</td><td>${money(e.salary)}</td><td>${c.p}</td><td>${c.ab}</td><td>${c.h}</td><td>${c.wo}</td><td>${c.paid}</td><td>${money(c.extra)}</td><td>${money(c.gross)}</td><td>${money(c.adv)}</td><td>${money(e.deduct)}</td><td><b>${money(c.net)}</b></td><td><button class="secondary" onclick="openAttendance(${i})">Attendance</button></td><td><button class="danger" onclick="delRow('employees',${i})">Delete</button></td></tr>`}).join('')}
-function openAttendance(i){let e=db.employees[i],m=$('salaryMonth').value||monthNow(),n=daysInMonth(m);$('attendancePanel').classList.remove('hidden');$('attendanceTitle').textContent=e.name+' — '+m;let a=e.attendance[m]||{};$('attendanceRows').innerHTML=Array.from({length:n},(_,j)=>{let day=String(j+1).padStart(2,'0'),date=m+'-'+day;return `<tr><td>${date}</td><td><select onchange="setAttendance(${i},'${m}','${date}',this.value)"><option value="">Not Marked</option>${['P','A','H','WO'].map(v=>`<option ${a[date]===v?'selected':''}>${v}</option>`).join('')}</select></td></tr>`}).join('');$('closeAttendance').onclick=()=>{$('attendancePanel').classList.add('hidden');renderStaff()}}
-function setAttendance(i,m,d,v){let e=db.employees[i];e.attendance[m]=e.attendance[m]||{};if(v)e.attendance[m][d]=v;else delete e.attendance[m][d];localStorage.setItem(KEY,JSON.stringify(db))}
-$('salaryMonth').onchange=renderStaff;$('salaryDivisor').oninput=renderStaff;
-function cogsCalc(){let c=num('openingStock')+num('purchaseValue')-num('closingStockValue'),pct=num('foodSales')?c/num('foodSales')*100:0;$('cogsValue').textContent=money(c);$('cogsPercent').textContent=pct.toFixed(2)+'%'}
-['foodSales','openingStock','purchaseValue','closingStockValue'].forEach(id=>$(id).oninput=cogsCalc);
-$('saveCogs').onclick=()=>{let x={month:$('cogsMonth').value,sales:num('foodSales'),opening:num('openingStock'),purchases:num('purchaseValue'),closing:num('closingStockValue')};if(!x.month)return alert('Month select karein');let i=db.cogs.findIndex(a=>a.month===x.month);i>=0?db.cogs[i]=x:db.cogs.push(x);save()};
-function renderCogs(){$('cogsRows').innerHTML=db.cogs.map(x=>{let c=x.opening+x.purchases-x.closing;return `<tr><td>${x.month}</td><td>${money(x.sales)}</td><td>${money(x.opening)}</td><td>${money(x.purchases)}</td><td>${money(x.closing)}</td><td>${money(c)}</td><td>${x.sales?(c/x.sales*100).toFixed(2):0}%</td></tr>`}).join('')}
-function renderHome(){let d=today(),m=monthNow(),x=db.cash.find(a=>a.date===d);$('dSale').textContent=money(x?calcCash(x).actual:0);$('dCash').textContent=money(x?calcCash(x).closing:0);$('mSale').textContent=money(db.cash.filter(a=>a.date.startsWith(m)).reduce((t,a)=>t+a.paytm+a.card+a.cashSale+a.pending,0));$('mExp').textContent=money(sum(db.expenses.filter(a=>a.date.startsWith(m)),'amount'))}
-function renderReports(){let m=$('reportMonth').value||monthNow(),c=db.cash.filter(x=>x.date.startsWith(m)),e=db.expenses.filter(x=>x.date.startsWith(m)),p=db.purchases.filter(x=>x.date.startsWith(m)),s=db.stockSales.filter(x=>x.date.startsWith(m));let vals=[['MTD Sale',c.reduce((t,x)=>t+x.paytm+x.card+x.cashSale+x.pending,0)],['Swiggy Sale',sum(c,'swiggy')],['Zomato Sale',sum(c,'zomato')],['Purchase Entries',sum(c,'purchase')+sum(c,'cashPurchase')],['Cash Expenses',sum(e.filter(x=>x.mode==='Cash'),'amount')],['All Expenses',sum(e,'amount')],['Stock Purchase Qty',sum(p,'qty')],['Stock Sale Qty',sum(s,'qty')]];$('reportCards').innerHTML=vals.map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${money(x[1])}</div></div>`).join('')}
-$('refreshReports').onclick=renderReports;$('reportMonth').onchange=renderReports;
-function renderAll(){renderCash();renderStock();renderExpenses();renderStaff();renderCogs();renderHome();renderReports();updateCashPreview()}
-$('downloadBackup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KHAO_GALI_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('restoreBackup').onclick=()=>{let f=$('restoreFile').files[0];if(!f)return alert('Backup JSON file select karein');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);db={...blank(),...x};save();alert('Backup restore ho gaya')}catch(e){alert('Invalid backup file')}};r.readAsText(f)};
-initInputs();
-['chandan','kuldeep','ramsamujh','bhuwan pan','pravin helper','kul bahadur','vikram','lalit','pravin','sohan','vikas'].forEach(n=>{if(!db.employees.some(e=>e.name.toLowerCase()===n))db.employees.push({name:n,dept:'',salary:0,adv1:0,adv2:0,deduct:0,extra:0,attendance:{}})});
-renderAll();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { scope: "./" })
-      .catch(err => console.error("Service worker registration failed:", err));
-  });
-}
-</script>
-</body></html>
+function val(id){return document.getElementById(id).value}
+function set(id,v){document.getElementById(id).value=v}
+function num(id){return n(val(id))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function table(id,heads,rows){document.getElementById(id).innerHTML='<thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ (rows.length?rows.join(''):'<tr><td colspan="'+heads.length+'" class="muted">No records yet</td></tr>')+'</tbody>'}
+function metric(label,value){return `<div class="card metric"><small>${label}</small><strong>${value}</strong></div>`}
+function cashCalc(c){let actual=n(c.paytm)+n(c.card)+n(c.cash)+n(c.swiggy)+n(c.zomato)+n(c.pending),total=n(c.opening)+n(c.cash);let close=total-n(c.cashPurchase)-n(c.vendor)-n(c.expense)-n(c.salary);return {actual,total,close}}
+function monthSum(arr,dateKey,month){return arr.filter(x=>(x[dateKey]||'').startsWith(month))}
+function show(page){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='cash')renderCash();if(page==='stock')renderStock();if(page==='staff')renderStaff();if(page==='expenses')renderExpenses();if(page==='cogs')renderCogs();if(page==='reports')renderReports()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)show(b.dataset.page)});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+function renderDash(){let d=val('dashDate')||today(),c=db.cash.find(x=>x.date===d)||{},cc=cashCalc(c),ex=db.expenses.filter(x=>x.date===d).reduce((a,x)=>a+n(x.amount),0);document.getElementById('dashMetrics').innerHTML=[metric("Today's Main Sale",money(n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending))),metric("Swiggy + Zomato",money(n(c.swiggy)+n(c.zomato))),metric("Today's Expenses",money(ex)),metric("Closing Cash (calculated)",money(cc.close)),metric("Purchase Entries",db.purchases.length),metric("Employees",db.employees.length)].join('')}
+document.getElementById('dashDate').value=today();document.getElementById('refreshDash').onclick=renderDash;
+function renderCash(){let rows=db.cash.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(c=>{let z=cashCalc(c);return `<tr><td>${c.date}</td><td>${money(c.opening)}</td><td>${money(c.paytm)}</td><td>${money(c.card)}</td><td>${money(c.cash)}</td><td>${money(c.swiggy)}</td><td>${money(c.zomato)}</td><td>${money(c.pending)}</td><td>${money(z.actual)}</td><td>${money(c.purchase)}</td><td>${money(c.cashPurchase)}</td><td>${money(c.vendor)}</td><td>${money(c.expense)}</td><td>${money(c.salary)}</td><td>${money(z.total)}</td><td>${money(z.close)}</td><td><button class="btn small gray" onclick="editCash('${c.date}')">Edit</button> <button class="btn small red" onclick="del('cash','${c.date}')">×</button></td></tr>`});table('cashTable',['Date','Opening','Paytm','Card','Cash Sale','Swiggy','Zomato','Pending','Actual Sale','Purchase','Cash Purchase','Vendor Pay','Cash Expense','Salary/Tip','Total Cash','Closing Cash','Action'],rows);
+let m=monthNow(),a=monthSum(db.cash,'date',m),sum=k=>a.reduce((t,x)=>t+n(x[k]),0);document.getElementById('mtdMetrics').innerHTML=[metric('SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('PURCHASE',money(sum('purchase')+sum('cashPurchase'))),metric('CASH EXPENSE',money(sum('expense'))),metric('SALARY / TIP / COMMISSION',money(sum('salary'))),metric('SWIGGY SALE',money(sum('swiggy'))),metric('ZOMATO SALE',money(sum('zomato')))].join('');previewCash()}
+function previewCash(){let c=readCash(),z=cashCalc(c);document.getElementById('cashPreview').innerHTML=[metric('Actual Sale',money(z.actual)),metric('Total Cash',money(z.total)),metric('Closing Cash',money(z.close))].join('')}
+function readCash(){return {date:val('cDate'),opening:num('cOpening'),paytm:num('cPaytm'),card:num('cCard'),cash:num('cCash'),swiggy:num('cSwiggy'),zomato:num('cZomato'),pending:num('cPending'),purchase:num('cPurchase'),cashPurchase:num('cCashPurchase'),vendor:num('cVendor'),expense:num('cExpense'),salary:num('cSalary')}}
+function editCash(d){let c=db.cash.find(x=>x.date===d);if(!c)return;set('cDate',c.date);for(let k of ['opening','paytm','card','cash','swiggy','zomato','pending','purchase','cashPurchase','vendor','expense','salary'])set('c'+k[0].toUpperCase()+k.slice(1),c[k]||0);previewCash();show('cash')}
+document.getElementById('saveCash').onclick=()=>{let c=readCash();if(!c.date)return alert('Date select karein');let ex=db.expenses.filter(x=>x.date===c.date&&x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0);if(ex)c.expense=ex;db.cash=db.cash.filter(x=>x.date!==c.date);db.cash.push(c);save()};
+document.getElementById('clearCash').onclick=()=>{document.querySelectorAll('#cash input').forEach(x=>{if(x.type==='number')x.value=0});set('cDate',today());previewCash()};
+['cOpening','cPaytm','cCard','cCash','cSwiggy','cZomato','cPending','cPurchase','cCashPurchase','cVendor','cExpense','cSalary'].forEach(id=>document.getElementById(id).addEventListener('input',previewCash));
+function renderStock(){table('purchaseTable',['Date','Item','Purchase Qty','Unit','Action'],db.purchases.map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${x.qty}</td><td>${esc(x.unit)}</td><td><button class="btn small red" onclick="del('purchases','${x.id}')">×</button></td></tr>`));table('stockSaleTable',['Date','Item','Sale Qty','Action'],db.stockSales.map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${x.qty}</td><td><button class="btn small red" onclick="del('stockSales','${x.id}')">×</button></td></tr>`));let items=[...new Set([...db.purchases.map(x=>x.item),...db.stockSales.map(x=>x.item)])];table('stockSummary',['Item','Total Purchase','Total Sale','Closing Stock'],items.map(i=>`<tr><td>${esc(i)}</td><td>${db.purchases.filter(x=>x.item===i).reduce((a,x)=>a+n(x.qty),0)}</td><td>${db.stockSales.filter(x=>x.item===i).reduce((a,x)=>a+n(x.qty),0)}</td><td><b>${db.purchases.filter(x=>x.item===i).reduce((a,x)=>a+n(x.qty),0)-db.stockSales.filter(x=>x.item===i).reduce((a,x)=>a+n(x.qty),0)}</b></td></tr>`))}
+document.getElementById('addPurchase').onclick=()=>{let x={id:crypto.randomUUID(),date:val('pDate')||today(),item:val('pItem').trim(),qty:num('pQty'),unit:val('pUnit')};if(!x.item||x.qty<=0)return alert('Item aur quantity bharein');if(db.purchases.length>=20)return alert('Is version mein purchase entry limit 20 hai; purani entries export/backup karein');db.purchases.push(x);save();set('pItem','');set('pQty','')};
+document.getElementById('addStockSale').onclick=()=>{let x={id:crypto.randomUUID(),date:val('sDate')||today(),item:val('sItem').trim(),qty:num('sQty')};if(!x.item||x.qty<=0)return alert('Item aur sale quantity bharein');db.stockSales.push(x);save();set('sQty','')};
+function payroll(e,month){let a=db.attendance.filter(x=>x.emp===e.id&&x.date.startsWith(month)),p=a.filter(x=>x.status==='P').length,ab=a.filter(x=>x.status==='A').length,h=a.filter(x=>x.status==='H').length,wo=a.filter(x=>x.status==='WO').length,div=n(val('salaryDivisor'))||30,basic=n(e.salary)/div*(p+h*.5),extra=n(e.salary)/div*n(e.extra),gross=basic+extra,adv=n(e.adv1)+n(e.adv2),net=gross-adv-n(e.deduct);return {p,ab,h,wo,pay:p+h*.5,basic,extra,gross,adv,net}}
+function renderStaff(){let m=val('staffMonth')||monthNow();let rows=db.employees.map(e=>{let z=payroll(e,m);return `<tr><td>${esc(e.name)}</td><td>${esc(e.dept)}</td><td>${money(e.salary)}</td><td>${e.adv1}</td><td>${e.adv2}</td><td>${e.deduct}</td><td>${e.extra}</td><td>${z.p}</td><td>${z.ab}</td><td>${z.h}</td><td>${z.wo}</td><td>${z.pay}</td><td>${money(z.basic)}</td><td>${money(z.extra)}</td><td><b>${money(z.net)}</b></td><td><button class="btn small red" onclick="del('employees','${e.id}')">×</button></td></tr>`});table('staffTable',['Employee','Dept','Monthly Salary','Adv 1','Adv 2','Deduction','Extra Days','P','A','H','WO','Payable Days','Basic Pay','Extra Amount','Net Salary','Action'],rows);set('attEmployee',db.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join(''));let ar=db.attendance.filter(x=>x.date.startsWith(m)).map(x=>`<tr><td>${esc(db.employees.find(e=>e.id===x.emp)?.name||'Deleted')}</td><td>${x.date}</td><td>${x.status}</td><td><button class="btn small red" onclick="del('attendance','${x.id}')">×</button></td></tr>`);table('attendanceTable',['Employee','Date','Status','Action'],ar);let deps=['Kitchen','Service','Cashier','Management','Other'];table('deptTable',['Department','Employees','Gross Salary','Net Salary'],deps.map(d=>{let es=db.employees.filter(e=>e.dept===d);return `<tr><td>${d}</td><td>${es.length}</td><td>${money(es.reduce((a,e)=>a+payroll(e,m).gross,0))}</td><td>${money(es.reduce((a,e)=>a+payroll(e,m).net,0))}</td></tr>`}))}
+document.getElementById('staffMonth').value=monthNow();document.getElementById('staffMonth').onchange=renderStaff;document.getElementById('salaryDivisor').oninput=renderStaff;
+document.getElementById('addEmployee').onclick=()=>{let name=val('eName').trim();if(!name)return alert('Employee name bharein');db.employees.push({id:crypto.randomUUID(),name,dept:val('eDept'),salary:num('eSalary'),adv1:num('eAdv1'),adv2:num('eAdv2'),deduct:num('eDeduct'),extra:num('eExtra')});save();set('eName','')};
+document.getElementById('saveAttendance').onclick=()=>{let emp=val('attEmployee'),date=val('attDate')||today();if(!emp)return alert('Pehle employee add karein');db.attendance=db.attendance.filter(x=>!(x.emp===emp&&x.date===date));db.attendance.push({id:crypto.randomUUID(),emp,date,status:val('attStatus')});save()};
+function renderExpenses(){table('expenseTable',['Date','Head','Amount','Mode','Remarks','Action'],db.expenses.map(x=>`<tr><td>${x.date}</td><td>${esc(x.head)}</td><td>${money(x.amount)}</td><td>${x.mode}</td><td>${esc(x.remark)}</td><td><button class="btn small red" onclick="del('expenses','${x.id}')">×</button></td></tr>`));document.getElementById('expenseTotal').textContent='Total Expenses: '+money(db.expenses.reduce((a,x)=>a+n(x.amount),0))}
+document.getElementById('addExpense').onclick=()=>{let x={id:crypto.randomUUID(),date:val('xDate')||today(),head:val('xHead').trim(),amount:num('xAmount'),mode:val('xMode'),remark:val('xRemark')};if(!x.head||x.amount<=0)return alert('Expense head aur amount bharein');db.expenses.push(x);let c=db.cash.find(y=>y.date===x.date);if(c&&x.mode==='Cash')c.expense=db.expenses.filter(y=>y.date===x.date&&y.mode==='Cash').reduce((a,y)=>a+n(y.amount),0);save();set('xHead','');set('xAmount','');set('xRemark','')};
+function renderCogs(){let c=db.cogs[ val('cogsMonth')||monthNow()]||{};['cogsBy','foodSales','openingStockValue','purchaseValue','closingStockValue'].forEach((id,i)=>{let k=['by','sales','opening','purchases','closing'][i];if(c[k]!==undefined)set(id,c[k])});let cost=num('openingStockValue')+num('purchaseValue')-num('closingStockValue'),pct=num('foodSales')?cost/num('foodSales')*100:0;document.getElementById('cogsResult').innerHTML=[metric('COGS',money(cost)),metric('COGS %',pct.toFixed(2)+'%')].join('');table('cogsPurchaseTable',['Date','Vendor','Invoice','Category','Item','Amount','Action'],db.cogsPurchases.map(x=>`<tr><td>${x.date}</td><td>${esc(x.vendor)}</td><td>${esc(x.invoice)}</td><td>${esc(x.category)}</td><td>${esc(x.item)}</td><td>${money(x.amount)}</td><td><button class="btn small red" onclick="del('cogsPurchases','${x.id}')">×</button></td></tr>`))}
+['foodSales','openingStockValue','purchaseValue','closingStockValue','cogsMonth'].forEach(id=>document.getElementById(id).addEventListener('input',renderCogs));
+document.getElementById('cogsMonth').value=monthNow();document.getElementById('saveCogs').onclick=()=>{let m=val('cogsMonth')||monthNow();db.cogs[m]={by:val('cogsBy'),sales:num('foodSales'),opening:num('openingStockValue'),purchases:num('purchaseValue'),closing:num('closingStockValue')};save();alert('COGS saved')};
+document.getElementById('addCogsPurchase').onclick=()=>{let x={id:crypto.randomUUID(),date:val('crDate')||today(),vendor:val('crVendor'),invoice:val('crInvoice'),category:val('crCategory'),item:val('crItem'),amount:num('crAmount')};if(!x.item||x.amount<=0)return alert('Item aur amount bharein');db.cogsPurchases.push(x);save()};
+function renderReports(){let m=val('reportMonth')||monthNow(),c=monthSum(db.cash,'date',m),e=monthSum(db.expenses,'date',m),p=monthSum(db.cogsPurchases,'date',m),sum=k=>c.reduce((a,x)=>a+n(x[k]),0);document.getElementById('reportMetrics').innerHTML=[metric('MTD SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('Swiggy',money(sum('swiggy'))),metric('Zomato',money(sum('zomato'))),metric('Purchase',money(sum('purchase')+sum('cashPurchase'))),metric('Cash Expenses',money(e.filter(x=>x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0))),metric('All Expenses',money(e.reduce((a,x)=>a+n(x.amount),0))),metric('COGS Purchases',money(p.reduce((a,x)=>a+n(x.amount),0)))].join('');let heads=[...new Set(e.map(x=>x.head))];table('reportExpenseTable',['Expense Head','Total'],heads.map(h=>`<tr><td>${esc(h)}</td><td>${money(e.filter(x=>x.head===h).reduce((a,x)=>a+n(x.amount),0))}</td></tr>`));table('reportSalaryTable',['Employee','Department','Gross','Net'],db.employees.map(x=>{let z=payroll(x,m);return `<tr><td>${esc(x.name)}</td><td>${esc(x.dept)}</td><td>${money(z.gross)}</td><td>${money(z.net)}</td></tr>`}))}
+document.getElementById('makeReport').onclick=renderReports;document.getElementById('reportMonth').value=monthNow();
+function del(arr,id){if(!confirm('Is entry ko delete karein?'))return;db[arr]=db[arr].filter(x=>x.id!==id);save()}
+window.del=del;window.editCash=editCash;
+document.getElementById('exportBackup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KHAO_GALI_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('restoreBackup').onclick=async()=>{let f=document.getElementById('restoreFile').files[0];if(!f)return alert('Backup JSON file select karein');try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!Array.isArray(x.cash))throw Error();if(!confirm('Current data replace ho jayega. Continue?'))return;db={...fresh(),...x};save();alert('Backup restored')}catch(e){alert('Invalid backup file')}};
+document.getElementById('clearAll').onclick=()=>{if(confirm('Kya aap sach mein sara app data delete karna chahte hain?')){db=fresh();save()}};
+function renderAll(){renderDash();renderCash();renderStock();renderStaff();renderExpenses();renderCogs();renderReports()}
+for(let id of ['cDate','pDate','sDate','xDate','attDate','crDate'])set(id,today());
+set('cDate',today());renderAll();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+</script></body></html>
