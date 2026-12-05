@@ -97,9 +97,6 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 </section>
 </main>
 
-<div id="authGate"
-
-
 <div id="authGate" style="position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#071d31,#103b57 60%,#08745f);display:flex;align-items:center;justify-content:center;padding:22px;color:#fff">
  <div style="width:min(100%,390px);background:#fff;color:#172638;border-radius:22px;padding:25px;box-shadow:0 20px 60px #0005">
   <div style="font-size:34px;text-align:center">🔐</div><h2 style="text-align:center;margin:5px 0 8px">KHAO GALI LOGIN</h2>
@@ -340,5 +337,5 @@ document.getElementById('clearAll').onclick=()=>{if(confirm('Kya aap sach mein s
 function renderAll(){renderDash();renderCash();renderStock();renderStaff();renderExpenses();renderCogs();renderReports()}
 for(let id of ['cDate','pDate','sDate','xDate','attDate','crDate'])if(document.getElementById(id))set(id,today());
 set('cDate',today());renderAll();renderUserAccess();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+if('serviceWorker' in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');await reg.update()}catch(e){console.error('Service worker update:',e)}})}
 </script></body></html>
