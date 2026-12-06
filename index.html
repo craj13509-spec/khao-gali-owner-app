@@ -332,8 +332,31 @@ function exportExcelReport(){
  const cogsMonths=Object.entries(db.cogs||{}).filter(([m])=>m+'-01'<=to&&m+'-31'>=from).map(([m,c])=>{let cost=n(c.opening)+n(c.purchases)-n(c.closing);return {'Report Month':m,'Prepared By':c.by||'','Net Food Sales':n(c.sales),'Opening Stock Value':n(c.opening),'Total Purchases Value':n(c.purchases),'Closing Stock Value':n(c.closing),COGS:cost,'COGS %':n(c.sales)?cost/n(c.sales)*100:0}});
  const mtd=[{'From Date':from,'To Date':to,'Total Sale (Paytm+Card+Cash+Pending)':cashRows.reduce((a,x)=>a+x['Total Sale Today'],0),'Swiggy Sale':cashRows.reduce((a,x)=>a+x['Swiggy Sale'],0),'Zomato Sale':cashRows.reduce((a,x)=>a+x['Zomato Sale'],0),'Purchase':cashRows.reduce((a,x)=>a+x.Purchase+x['Cash Purchase'],0),'Vendor Cash Payment':cashRows.reduce((a,x)=>a+x['Vendor Cash Payment'],0),'All Expenses':expenses.reduce((a,x)=>a+x.Amount,0)}];
  const cogsCombined=[...cogsMonths.map(x=>({'Record Type':'COGS Summary',...x})),...cogsPurchases.map(x=>({'Record Type':'Purchase Detail',...x}))];
- const map={dailycash:[['Daily Cash & MTD',cashRows]],expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]};
- if(section==='complete'){for(let k of ['dailycash','expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows)}
+ const addDailyCashMtd=()=>{
+  const sumCash=k=>cash.reduce((a,x)=>a+n(x[k]),0);
+  const last=cash.length?cash[cash.length-1]:null;
+  const mtdRows=[
+   ['TOTAL SALE (Paytm + Card + Cash + Pending Bills)',cashRows.reduce((a,x)=>a+x['Total Sale Today'],0)],
+   ['PAYTM SALE',sumCash('paytm')],['CARD SALE',sumCash('card')],['CASH SALE',sumCash('cash')],
+   ['SWIGGY SALE',sumCash('swiggy')],['ZOMATO SALE',sumCash('zomato')],['PENDING BILLS',sumCash('pending')],
+   ['PURCHASE',sumCash('purchase')],['CASH PURCHASE',sumCash('cashPurchase')],['TOTAL PURCHASE',sumCash('purchase')+sumCash('cashPurchase')],
+   ['VENDOR CASH PAYMENT',sumCash('vendor')],['CASH EXPENSE',sumCash('expense')],['SALARY / TIP / COMMISSION',sumCash('salary')],
+   ['LAST DAY CLOSING CASH',last?cashCalc(last).close:0]
+  ];
+  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['DAILY CASH & MTD REPORT'],['Period: '+from+' to '+to],Object.keys(cashRows[0]||{'Date':'','Opening Balance':''}),...cashRows.map(r=>Object.values(r)),[],['MTD SUMMARY'],['Period: '+from+' to '+to],['Particulars','Amount'],...mtdRows];
+  const ws=XLSX.utils.aoa_to_sheet(aoa),dailyCols=Object.keys(cashRows[0]||{'Date':'','Opening Balance':''}).length,lastCol=Math.max(dailyCols-1,1),mtdTitle=4+cashRows.length+1,mtdPeriod=mtdTitle+1,mtdHead=mtdTitle+2,mtdStart=mtdHead+1,lastRow=aoa.length-1;
+  ws['!cols']=Array.from({length:Math.max(dailyCols,2)},(_,i)=>({wch:i<2?24:19}));
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}},{s:{r:2,c:0},e:{r:2,c:lastCol}},{s:{r:mtdTitle,c:0},e:{r:mtdTitle,c:1}},{s:{r:mtdPeriod,c:0},e:{r:mtdPeriod,c:1}}];
+  const paint=(r,c,style)=>{const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=style};
+  for(let c=0;c<=lastCol;c++){paint(0,c,{fill:{fgColor:{rgb:'09243B'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center'}});paint(1,c,{fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center'}});paint(2,c,{fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center'}});paint(3,c,{fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center'},border:{bottom:{style:'thin',color:{rgb:'00866A'}}}})}
+  for(let c=0;c<2;c++){paint(mtdTitle,c,{fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center'}});paint(mtdPeriod,c,{fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center'}});paint(mtdHead,c,{fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center'},border:{bottom:{style:'thin',color:{rgb:'00866A'}}}})}
+  for(let r=4;r<=lastRow;r++)for(let c=0;c<Math.max(dailyCols,2);c++){const a=XLSX.utils.encode_cell({r,c});if(ws[a]){ws[a].s={font:{color:{rgb:'203448'}},alignment:{vertical:'center'},border:{bottom:{style:'hair',color:{rgb:'DCE5ED'}}}};if(typeof ws[a].v==='number')ws[a].s.numFmt='₹#,##0.00'}}
+  ws['!freeze']={xSplit:0,ySplit:4};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:Math.max(3,3+cashRows.length),c:lastCol}})};
+  XLSX.utils.book_append_sheet(wb,ws,'Daily Cash & MTD');
+ };
+ const map={expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]};
+ if(section==='complete'){addDailyCashMtd();for(let k of ['expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows)}
+ else if(section==='dailycash'){addDailyCashMtd()}
  else {let items=map[section];if(!items)return alert('Report section select karein');for(let [name,rows] of items)add(name,rows)}
  XLSX.writeFile(wb,`KHAO_GALI_${section.toUpperCase()}_${from}_TO_${to}.xlsx`);
 }
