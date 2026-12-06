@@ -39,17 +39,17 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 <div class="note">*Estimated Profit = COGS Net Food Sales − COGS − Expenses. Salary, tax, platform fees and unentered costs are not included. Stock Alert currently flags zero/negative stock only; reorder levels are not configured. Login Firebase se hota hai. Data abhi is browser mein local save hota hai; Cloud Sync agle setup step mein secure Firestore Rules ke baad enable hoga. Backup regularly lein.</div></section>
 
 <section id="cash" class="view"><h2>Daily Cash & MTD Report</h2><p class="sub">Daily entry aur workbook ke hisaab se MTD calculation</p>
-<div class="panel"><b>Daily Entry</b><p class="sub">Purchase, expense, salary, tip, advance aur doosre amount fields mein calculation likhein (500+200+300). Sales fields normal rahenge. Field se bahar tap karte hi total aa jayega.</p><div class="formgrid">
+<div class="panel"><b>Daily Entry</b><div class="formgrid">
 <div><label>Date</label><input type="date" id="cDate"></div><div><label>Opening Balance</label><input type="number" id="cOpening" value="0"></div>
 <div><label>Paytm Sale</label><input type="number" id="cPaytm" value="0"></div><div><label>Card Sale</label><input type="number" id="cCard" value="0"></div>
 <div><label>Cash Sale</label><input type="number" id="cCash" value="0"></div><div><label>Swiggy Sale</label><input type="number" id="cSwiggy" value="0"></div>
 <div><label>Zomato Sale</label><input type="number" id="cZomato" value="0"></div><div><label>Pending Bills</label><input type="number" id="cPending" value="0"></div><div><label>Total Sale Today (Auto)</label><input type="number" id="cTotalSaleToday" value="0" readonly></div>
 <div><label>Purchase</label><input type="number" id="cPurchase" value="0"></div><div><label>Cash Purchase</label><input type="number" id="cCashPurchase" value="0"></div>
 <div><label>Vendor Cash Payment</label><input type="number" id="cVendor" value="0"></div><div><label>Cash Expense (auto from Expenses)</label><input type="number" id="cExpense" value="0"></div>
-<div><label>Salary / Tip / Commission</label><input type="number" id="cSalary" value="0"></div><div><label>Advance Paid Today</label><input type="number" id="cAdvancePaid" value="0"></div><div><label>Tip Received on Paytm/Card</label><input type="number" id="cTipDigital" value="0"></div><div><label>Pending Bills Paid Today in Cash</label><input type="number" id="cPendingCashPaid" value="0"></div></div>
+<div><label>Salary / Tip / Commission</label><input type="number" id="cSalary" value="0"></div></div>
 <div class="grid" id="cashPreview"></div><div class="actions"><button class="btn" id="saveCash">Save / Update Daily Entry</button><button class="btn gray" id="clearCash">Clear Form</button></div>
 </div><div class="panel"><b>Daily Records</b><div class="tablewrap"><table id="cashTable"></table></div></div><div class="panel"><b>MTD Report</b><div class="grid" id="mtdMetrics"></div></div>
-<div class="note">Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills; Swiggy/Zomato alag dikhte hain. Total Cash = Opening + Cash Sale. Total Cash = Opening + Cash Sale + Pending Bills Paid Today in Cash. Closing Cash = Total Cash − Cash Purchase − Vendor Cash Payment − Cash Expense − Salary/Tip/Commission − Advance Paid Today − Tip Received on Paytm/Card.</div></section>
+<div class="note">Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills; Swiggy/Zomato alag dikhte hain. Total Cash = Opening + Cash Sale. Closing Cash = Total Cash − Cash Purchase − Vendor Cash Payment − Cash Expense − Salary/Tip/Commission.</div></section>
 
 <section id="stock" class="view"><h2>Stock Register</h2><p class="sub">20 purchase lines, opening stock, 4 items ki date-wise sale entry aur automatic closing stock</p>
 <div class="panel"><b>Purchase Entry — ek saath 20 lines</b><div class="tablewrap"><table id="purchaseInputTable"></table></div><div class="actions"><button class="btn blue" id="saveBulkPurchases">Save All Purchase Lines</button><button class="btn gray" id="clearPurchaseLines">Clear Lines</button></div><div class="tablewrap"><table id="purchaseTable"></table></div></div>
@@ -80,20 +80,20 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 <div class="panel"><div class="formgrid"><div><label>Restaurant</label><input value="KHAO GALI" readonly></div><div><label>Reporting Month</label><input type="month" id="cogsMonth"></div><div><label>Prepared By</label><input id="cogsBy"></div><div><label>Net Food Sales</label><input type="number" id="foodSales" value="0"></div><div><label>Opening Stock Value</label><input type="number" id="openingStockValue" value="0"></div><div><label>Total Purchases Value</label><input type="number" id="purchaseValue" value="0"></div><div><label>Closing Stock Value</label><input type="number" id="closingStockValue" value="0"></div></div><div class="grid" id="cogsResult"></div><button class="btn" id="saveCogs">Save COGS</button></div>
 <div class="panel"><b>Purchase Register (vendor / invoice)</b><div class="formgrid"><div><label>Date</label><input type="date" id="crDate"></div><div><label>Vendor</label><input id="crVendor"></div><div><label>Invoice No.</label><input id="crInvoice"></div><div><label>Category</label><input id="crCategory"></div><div><label>Item</label><input id="crItem"></div><div><label>Amount</label><input type="number" id="crAmount"></div></div><button class="btn blue" id="addCogsPurchase">Add Purchase Record</button><div class="tablewrap"><table id="cogsPurchaseTable"></table></div></div></section>
 
-<section id="reports" class="view"><h2>Reports & Excel Download</h2><p class="sub">Kisi bhi section ke liye custom date range select karein</p><div class="panel"><div class="formgrid"><div><label>Report Section</label><select id="reportSection"><option value="dailycash">Daily Cash & MTD</option><option value="dailysale">Daily Sale Report</option><option value="otherreports">Purchase, Cash Purchase, Cash Expense & Salary/Tip/Commission (Combined)</option><option value="expenses">Expenses Report</option><option value="attendance">Attendance Report</option><option value="salary">Salary Report</option><option value="stock">Stock Register</option><option value="stocksummary">Stock Summary</option><option value="cogs">COGS Report</option><option value="complete">Complete Report (All Sections)</option></select></div><div><label>From Date</label><input type="date" id="reportFrom"></div><div><label>To Date</label><input type="date" id="reportTo"></div></div><div class="actions"><button class="btn" id="makeReport">Generate Report</button><span id="reportStatus" style="display:block;width:100%;font-weight:700;color:#00866A;margin-top:8px"></span><button class="btn blue" id="downloadExcel">Download Selected Excel Report</button></div></div><p class="sub">Pehle report ka preview dekhein, phir zarurat ho to Excel download karein.</p><div class="panel" id="reportPreview" style="display:none"><h3 id="reportPreviewTitle">Report Preview</h3><p id="reportPreviewPeriod" class="sub"></p><div class="tablewrap"><table id="reportPreviewTable"></table></div><p id="reportPreviewNote" class="sub"></p></div><div class="grid" id="reportMetrics"></div><div class="panel"><b>Expense Head Summary</b><div class="tablewrap"><table id="reportExpenseTable"></table></div></div><div class="panel"><b>Salary Summary</b><div class="tablewrap"><table id="reportSalaryTable"></table></div></div></section>
+<section id="reports" class="view"><h2>Reports & Excel Download</h2><p class="sub">Kisi bhi section ke liye custom date range select karein</p><div class="panel"><div class="formgrid"><div><label>Report Section</label><select id="reportSection"><option value="dailycash">Daily Cash & MTD</option><option value="expenses">Expenses Report</option><option value="attendance">Attendance Report</option><option value="salary">Salary Report</option><option value="stock">Stock Register</option><option value="stocksummary">Stock Summary</option><option value="cogs">COGS Report</option><option value="complete">Complete Report (All Sections)</option></select></div><div><label>From Date</label><input type="date" id="reportFrom"></div><div><label>To Date</label><input type="date" id="reportTo"></div></div><div class="actions"><button class="btn" id="makeReport">Generate Report</button><button class="btn blue" id="downloadExcel">Download Selected Excel Report</button></div></div><p class="sub">Selected section ki ek formatted sheet; Complete Report mein har section ki alag sheet hogi.</p><div class="grid" id="reportMetrics"></div><div class="panel"><b>Expense Head Summary</b><div class="tablewrap"><table id="reportExpenseTable"></table></div></div><div class="panel"><b>Salary Summary</b><div class="tablewrap"><table id="reportSalaryTable"></table></div></div></section>
 
 <section id="backup" class="view"><h2>Data Backup & Restore</h2><p class="sub">Phone change ya browser data clear hone se pehle backup download karein</p><div class="panel"><button class="btn" id="exportBackup">Download Full Backup</button><div class="formgrid"><div><label>Restore Backup JSON</label><input type="file" id="restoreFile" accept=".json,application/json"></div></div><button class="btn blue" id="restoreBackup">Restore Selected Backup</button><div class="note">Restore karne par current device ka app data backup file ke data se replace hoga. Pehle current backup download kar lena.</div><button class="btn red" id="clearAll">Delete All App Data</button></div></section>
 </section>
 
 <section id="settings" class="view"><h2>Settings & User Management</h2><p class="sub">Employee access details aur module permissions ka setup</p>
 <div class="panel" id="cloudPanel"><b>Cloud Sync Status</b><p id="cloudStatus" class="sub">Firebase account verify hone ke baad cloud connection check hoga.</p><button class="btn blue" id="cloudSyncNow" type="button">Connect / Retry Cloud Sync</button><p class="sub" style="margin-bottom:0">Owner data Firestore par sync hoga. Pehli baar local data import karne se pehle confirmation aayega.</p></div>
-<div class="note"><b>Employee setup:</b> Employee Firebase accounts abhi Firebase Console se banenge. Is page ki employee list aur module permissions abhi local planning list hain; employee permissions server-side enforce nahi hoti. Cloud sync filhaal owner ke business data ke liye hai.</div>
-<div class="panel"><h3 style="margin-top:0">Add / Update Employee Access</h3>
-<div class="formgrid"><div><label>Employee Name</label><input id="uaName" placeholder="Employee name"></div><div><label>Login Email ID</label><input id="uaEmail" type="email" placeholder="employee@example.com"></div><div><label>Firebase UID (optional)</label><input id="uaUid" placeholder="Firebase Authentication UID"></div><div><label>Account Status</label><select id="uaActive"><option value="true">Active</option><option value="false">Inactive</option></select></div></div>
+<div class="note"><b>Staff Login:</b> Aap User ID aur Password khud banayenge. Employee ko email ID ki zaroorat nahi hogi. Password Firebase Authentication mein secure rahega. Module access abhi app ke menu par apply hoga; shared business data ke liye neeche diye gaye Firestore rules bhi update karne honge.</div>
+<div class="panel"><h3 style="margin-top:0">Create / Update Staff Login</h3>
+<div class="formgrid"><div><label>Employee Name</label><input id="uaName" placeholder="Employee name"></div><div><label>User ID</label><input id="uaUserId" autocomplete="off" placeholder="e.g. SAURABH01"></div><div><label>Password <span id="uaPasswordHint">(new user ke liye zaroori)</span></label><input id="uaPassword" type="password" autocomplete="new-password" placeholder="Minimum 6 characters"></div><div><label>Account Status</label><select id="uaActive"><option value="true">Active</option><option value="false">Inactive</option></select></div></div>
 <b>Module Permissions</b><div class="formgrid" id="permissionChecks">
 <label><input type="checkbox" value="home" checked> Dashboard</label><label><input type="checkbox" value="cash"> Daily Cash & MTD</label><label><input type="checkbox" value="stock"> Stock Register</label><label><input type="checkbox" value="staff"> Attendance & Salary</label><label><input type="checkbox" value="expenses"> Expenses</label><label><input type="checkbox" value="cogs"> COGS</label><label><input type="checkbox" value="reports"> Reports / Excel Export</label><label><input type="checkbox" value="backup"> Backup / Restore</label>
 </div><div class="actions"><button class="btn" id="saveUserAccess">Save Employee Access</button><button class="btn gray" id="resetUserAccess" type="button">Clear Form</button></div><input type="hidden" id="uaEditId"></div>
-<div class="panel"><b>Employee Access List</b><div class="tablewrap"><table id="userAccessTable"></table></div></div>
+<div class="panel"><b>Staff Login List</b><div class="tablewrap"><table id="userAccessTable"></table></div></div>
 </section>
 </main>
 
@@ -103,12 +103,12 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 <div id="authGate" style="position:fixed;inset:0;z-index:100000;background:linear-gradient(145deg,#071d31,#103b57 60%,#08745f);display:flex;align-items:center;justify-content:center;padding:22px;color:#fff">
  <div style="width:min(100%,390px);background:#fff;color:#172638;border-radius:22px;padding:25px;box-shadow:0 20px 60px #0005">
   <div style="font-size:34px;text-align:center">🔐</div><h2 style="text-align:center;margin:5px 0 8px">KHAO GALI LOGIN</h2>
-  <p style="color:#64748b;font-size:13px;line-height:1.5;text-align:center">Owner account se sign in karein</p>
-  <label for="authEmail">Email ID</label><input id="authEmail" type="email" autocomplete="username" placeholder="Registered email" style="margin-bottom:12px">
+  <p style="color:#64748b;font-size:13px;line-height:1.5;text-align:center">Owner: registered email | Staff: User ID</p>
+  <label for="authEmail">User ID / Owner Email</label><input id="authEmail" type="text" autocomplete="username" placeholder="Apna User ID enter karein" style="margin-bottom:12px">
   <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
   <div id="authError" style="color:#b42318;font-size:13px;min-height:22px;margin-top:8px"></div>
   <button class="btn" id="authLogin" style="width:100%">Login</button>
-  <p style="font-size:11px;color:#718096;text-align:center;margin:14px 0 0">Account Firebase Console se owner banayega. Public sign-up band hai.</p>
+  <p style="font-size:11px;color:#718096;text-align:center;margin:14px 0 0">Staff ko owner se mila User ID aur Password use karna hai.</p>
  </div>
 </div>
 
@@ -140,40 +140,37 @@ let cloudReady=false, cloudStarting=false, cloudUnsubscribe=null, cloudSaveTimer
 function cloudStatus(message,isError=false){const el=document.getElementById("cloudStatus");if(el){el.textContent=message;el.style.color=isError?"#b42318":"#64748b"}}
 async function startCloudSync(){
  if(cloudReady||cloudStarting)return;
- const user=auth.currentUser;if(!user){cloudStatus("Pehle Owner Login karein.",true);return;}
- cloudStarting=true;cloudStatus("Firebase owner permission verify ho rahi hai…");
+ const user=auth.currentUser;if(!user){cloudStatus("Pehle Login karein.",true);return;}
+ cloudStarting=true;cloudStatus("Account permission verify ho rahi hai…");
  try{
-  const profileRef=firestore.collection("admins").doc(user.uid);
-  const profile=await profileRef.get();
-  const profileData=profile.exists ? (profile.data() || {}) : {};
-  // Read the fields from the document data object returned by Firestore.
-  // Keep the check strict: only the Boolean value true grants owner access.
-  const roleValue=profile.exists ? profileData.role : undefined;
-  const activeValue=profile.exists ? profileData.active : undefined;
-  const roleOk=(roleValue === "owner");
-  const activeOk=(activeValue === true);
-  if(!profile.exists || !roleOk || !activeOk){
-    const shortUid=(user.uid||"").slice(0,8)+"…";
-    const fieldNames=Object.keys(profileData).join(", ") || "(none)";
-    cloudStatus("Owner check failed — email: "+(user.email||"unknown")+"; UID: "+shortUid+"; document exists: "+profile.exists+"; role: "+String(roleValue)+"; active: "+String(activeValue)+"; fields found: "+fieldNames+". Firestore admins document mein exact Boolean active=true aur String role=owner hone chahiye.",true);
-    return;
-  }
+  const adminSnap=await firestore.collection("admins").doc(user.uid).get();
+  const adminData=adminSnap.exists?(adminSnap.data()||{}):{};
+  let isOwner=adminSnap.exists&&adminData.role==="owner"&&adminData.active===true;
+  let employeeData=null;
+  if(!isOwner){
+   const empSnap=await firestore.collection("employees").doc(user.uid).get();
+   employeeData=empSnap.exists?(empSnap.data()||{}):null;
+   if(!employeeData||employeeData.active!==true)throw new Error("Staff account inactive hai ya access profile nahi mila.");
+   window.__employeeSession=employeeData;
+  }else{window.__employeeSession=null;}
   const snap=await cloudDoc.get();
   if(!snap.exists){
+   if(!isOwner)throw new Error("Owner ne abhi business data Cloud par setup nahi kiya hai.");
    const localRaw=localStorage.getItem("khao_gali_owner_v2");
-   const hasLocal=!!localRaw && localRaw!=="{}";
-   if(!confirm(hasLocal?"Cloud par abhi data nahi hai. Is phone ka maujooda KHAO GALI data Cloud par upload karein? Pehle current data ka backup download karna recommended hai.":"Cloud par data nahi hai. Is device ka blank starter data Cloud par create karein?")){cloudStatus("Cloud sync abhi connect nahi hua. Local data is device par safe hai.");return;}
+   const hasLocal=!!localRaw&&localRaw!=="{}";
+   if(!confirm(hasLocal?"Cloud par abhi data nahi hai. Is phone ka maujooda KHAO GALI data Cloud par upload karein? Pehle backup download karein.":"Cloud par data nahi hai. Blank starter data Cloud par create karein?")){cloudStatus("Cloud sync abhi connect nahi hua.");return;}
    await cloudDoc.set({payload:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid,version:1});
-   cloudStatus("Local data Cloud par upload ho gaya. Ab doosre devices par isi Owner account se login karein.");
+   cloudStatus("Owner data Cloud par upload ho gaya.");
   }else{
    const payload=snap.data().payload;
    if(!payload||typeof payload!=="object")throw new Error("Cloud document ka data format sahi nahi hai.");
    db={...fresh(),...payload};localStorage.setItem(KEY,JSON.stringify(db));renderAll();
-   cloudStatus("Cloud se data load ho gaya. Is device par live sync active hai.");
+   cloudStatus(isOwner?"Owner Cloud sync active.":"Staff login successful — shared data loaded.");
   }
+  if(cloudUnsubscribe)cloudUnsubscribe();
   cloudUnsubscribe=cloudDoc.onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const payload=s.data().payload;if(payload&&typeof payload==="object"){cloudApplyingRemote=true;db={...fresh(),...payload};localStorage.setItem(KEY,JSON.stringify(db));renderAll();cloudApplyingRemote=false;cloudStatus("Cloud sync active — latest data received.");}},e=>cloudStatus("Cloud listener error: "+(e.message||e.code),true));
   cloudReady=true;
- }catch(e){console.error(e);cloudStatus("Cloud sync connect nahi hua: "+(e.message||e.code)+". Firestore Rules check karein.",true);}
+ }catch(e){console.error(e);cloudStatus("Cloud connect nahi hua: "+(e.message||e.code)+". Firestore Rules check karein.",true);if(window.__employeeSession){await auth.signOut();}}
  finally{cloudStarting=false;}
 }
 function queueCloudSave(){if(!cloudReady||cloudApplyingRemote)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(async()=>{try{await cloudDoc.set({payload:db,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid,version:1});cloudStatus("Cloud par latest changes save ho gaye.");}catch(e){cloudStatus("Cloud save failed: "+(e.message||e.code),true);}},900);}
@@ -183,26 +180,40 @@ const authError = document.getElementById('authError');
 const authLogin = document.getElementById('authLogin');
 let authReady = false;
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e=>console.error('Auth persistence:',e));
-auth.onAuthStateChanged(user=>{
-  authReady = !!user;
-  if(!user){if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}cloudReady=false;cloudStarting=false;}
-  authGate.style.display = user ? 'none' : 'flex';
-  if (user) {
-    const emailBox=document.getElementById('authEmail');
-    if(emailBox) emailBox.value=user.email||'';
-    if (!window.__pinStarted) { window.__pinStarted=true; initPinGate(); }
-  } else {
+auth.onAuthStateChanged(async user=>{
+  authReady=!!user;
+  if(!user){if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null;}cloudReady=false;cloudStarting=false;window.__employeeSession=null;authGate.style.display='flex';document.getElementById('pinGate').style.display='none';restoreOwnerNavigation();return;}
+  authGate.style.display='none';
+  try{
+   const admin=await firestore.collection("admins").doc(user.uid).get();
+   const isOwner=admin.exists&&admin.data().role==="owner"&&admin.data().active===true;
+   if(isOwner){
+    window.__employeeSession=null;
+    const idBox=document.getElementById('authEmail');if(idBox)idBox.value=user.email||'';
+    if(!window.__pinStarted){window.__pinStarted=true;initPinGate();}
+   }else{
+    const profile=await firestore.collection("employees").doc(user.uid).get();
+    const data=profile.exists?(profile.data()||{}):null;
+    if(!data||data.active!==true){authError.textContent='Account inactive hai ya User ID/Password galat hai.';await auth.signOut();return;}
+    window.__employeeSession=data;
     document.getElementById('pinGate').style.display='none';
-  }
+    document.getElementById('manualLock').style.display='none';
+    document.getElementById('cloudSignOut').textContent='↪ Logout';
+    applyEmployeePermissions(data.permissions||[]);
+    startCloudSync();
+   }
+  }catch(e){console.error(e);authError.textContent='Login verify nahi hua. Internet / Firestore Rules check karein.';await auth.signOut();}
 });
+function internalStaffEmail(userId){return String(userId||'').trim().toLowerCase()+'@staff.khaogali.app';}
 authLogin.addEventListener('click',async()=>{
-  const email=document.getElementById('authEmail').value.trim();
+  const entered=document.getElementById('authEmail').value.trim();
   const password=document.getElementById('authPassword').value;
   authError.textContent='';
-  if(!email||!password){authError.textContent='Email aur password dono bharein.';return;}
+  if(!entered||!password){authError.textContent='User ID aur Password dono bharein.';return;}
+  const loginEmail=entered.includes('@')?entered:internalStaffEmail(entered);
   authLogin.disabled=true;authLogin.textContent='Logging in…';
-  try{await auth.signInWithEmailAndPassword(email,password);document.getElementById('authPassword').value='';}
-  catch(e){authError.textContent=({ 'auth/invalid-email':'Email sahi nahi hai.','auth/user-not-found':'Account nahi mila.','auth/wrong-password':'Password galat hai.','auth/invalid-credential':'Email ya password galat hai.','auth/too-many-requests':'Bahut attempts hue. Thodi der baad try karein.'}[e.code]||'Login nahi hua. Internet aur account details check karein.');}
+  try{await auth.signInWithEmailAndPassword(loginEmail,password);document.getElementById('authPassword').value='';}
+  catch(e){authError.textContent=({'auth/invalid-email':'User ID format sahi nahi hai.','auth/user-not-found':'User ID nahi mila.','auth/wrong-password':'Password galat hai.','auth/invalid-credential':'User ID ya Password galat hai.','auth/too-many-requests':'Bahut attempts hue. Thodi der baad try karein.'}[e.code]||'Login nahi hua. User ID, Password aur internet check karein.');}
   finally{authLogin.disabled=false;authLogin.textContent='Login';}
 });
 document.getElementById('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')authLogin.click()});
@@ -231,46 +242,80 @@ function num(id){return n(val(id))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function table(id,heads,rows){document.getElementById(id).innerHTML='<thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ (rows.length?rows.join(''):'<tr><td colspan="'+heads.length+'" class="muted">No records yet</td></tr>')+'</tbody>'}
 function metric(label,value){return `<div class="card metric"><small>${label}</small><strong>${value}</strong></div>`}
-function cashCalc(c){let mainSale=n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),actual=mainSale+n(c.swiggy)+n(c.zomato),total=n(c.opening)+n(c.cash)+n(c.pendingCashPaid);let close=total-n(c.cashPurchase)-n(c.vendor)-n(c.expense)-n(c.salary)-n(c.advancePaid)-n(c.tipDigital);return {mainSale,actual,total,close}}
+function cashCalc(c){let mainSale=n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),actual=mainSale+n(c.swiggy)+n(c.zomato),total=n(c.opening)+n(c.cash);let close=total-n(c.cashPurchase)-n(c.vendor)-n(c.expense)-n(c.salary);return {mainSale,actual,total,close}}
 function monthSum(arr,dateKey,month){return arr.filter(x=>(x[dateKey]||'').startsWith(month))}
 
-// Local employee access planner. Not an authentication system or server-side permission control.
+// Staff accounts are created with a secondary Firebase Auth instance so Owner stays signed in.
 const USER_ACCESS_KEY='khao_gali_user_access_v1';
 let userAccess=[];
-try{userAccess=JSON.parse(localStorage.getItem(USER_ACCESS_KEY)||'[]');if(!Array.isArray(userAccess))userAccess=[]}catch(e){userAccess=[]}
 const moduleNames={home:'Dashboard',cash:'Daily Cash & MTD',stock:'Stock Register',staff:'Attendance & Salary',expenses:'Expenses',cogs:'COGS',reports:'Reports / Excel Export',backup:'Backup / Restore'};
 function selectedPermissions(){return [...document.querySelectorAll('#permissionChecks input[type=checkbox]:checked')].map(x=>x.value)}
-function clearUserAccessForm(){['uaName','uaEmail','uaUid','uaEditId'].forEach(id=>set(id,''));set('uaActive','true');document.querySelectorAll('#permissionChecks input[type=checkbox]').forEach(x=>x.checked=x.value==='home');document.getElementById('saveUserAccess').textContent='Save Employee Access'}
-function renderUserAccess(){const rows=userAccess.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.uid||'Not linked')}</td><td>${u.active?'<span class="pill">Active</span>':'<span class="pill" style="background:#fde8e7;color:#a22">Inactive</span>'}</td><td>${(u.permissions||[]).map(k=>esc(moduleNames[k]||k)).join(', ')||'None'}</td><td><button class="btn small gray" onclick="editUserAccess('${u.id}')">Edit</button> <button class="btn small red" onclick="deleteUserAccess('${u.id}')">Delete</button></td></tr>`);table('userAccessTable',['Employee','Login Email','Firebase UID','Status','Allowed Modules','Action'],rows)}
-document.getElementById('saveUserAccess').addEventListener('click',()=>{const name=val('uaName').trim(),email=val('uaEmail').trim(),uid=val('uaUid').trim(),id=val('uaEditId')||crypto.randomUUID(),permissions=selectedPermissions();if(!name||!email)return alert('Employee name aur Login Email ID bharein.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return alert('Valid email ID enter karein.');if(userAccess.some(u=>u.email.toLowerCase()===email.toLowerCase()&&u.id!==id))return alert('Is email ka record pehle se maujood hai.');if(!permissions.length)return alert('Kam se kam ek module permission select karein.');const rec={id,name,email,uid,active:val('uaActive')==='true',permissions,updatedAt:new Date().toISOString()};const idx=userAccess.findIndex(u=>u.id===id);if(idx>=0)userAccess[idx]=rec;else userAccess.push(rec);localStorage.setItem(USER_ACCESS_KEY,JSON.stringify(userAccess));renderUserAccess();clearUserAccessForm();alert('Employee access details is device par save ho gayi hain. Firebase account create nahi hua hai.')});
-window.editUserAccess=id=>{const u=userAccess.find(x=>x.id===id);if(!u)return;set('uaName',u.name);set('uaEmail',u.email);set('uaUid',u.uid||'');set('uaActive',String(!!u.active));set('uaEditId',u.id);document.querySelectorAll('#permissionChecks input[type=checkbox]').forEach(x=>x.checked=(u.permissions||[]).includes(x.value));document.getElementById('saveUserAccess').textContent='Update Employee Access';show('settings');window.scrollTo({top:0,behavior:'smooth'})};
-window.deleteUserAccess=id=>{if(!confirm('Is employee ka local access record delete karein?'))return;userAccess=userAccess.filter(x=>x.id!==id);localStorage.setItem(USER_ACCESS_KEY,JSON.stringify(userAccess));renderUserAccess()};
+function restoreOwnerNavigation(){document.querySelectorAll('#nav button').forEach(b=>b.style.display='');document.getElementById('manualLock').style.display='';}
+function applyEmployeePermissions(perms){
+ const allowed=new Set(perms||[]);
+ document.querySelectorAll('#nav button').forEach(b=>{const page=b.dataset.page;b.style.display=(page==='settings'||!allowed.has(page))?'none':''});
+ document.querySelectorAll('[data-go]').forEach(b=>{b.style.display=allowed.has(b.dataset.go)?'':'none'});
+ const visible=[...document.querySelectorAll('#nav button')].filter(b=>b.style.display!=='none');
+ if(!visible.some(b=>b.classList.contains('active'))&&visible.length)show(visible[0].dataset.page);
+}
+function clearUserAccessForm(){['uaName','uaUserId','uaPassword','uaEditId'].forEach(id=>set(id,''));set('uaActive','true');document.querySelectorAll('#permissionChecks input[type=checkbox]').forEach(x=>x.checked=x.value==='home');document.getElementById('saveUserAccess').textContent='Create Staff Login';document.getElementById('uaPasswordHint').textContent='(new user ke liye zaroori)';}
+function renderUserAccess(){
+ const rows=userAccess.map(u=>`<tr><td>${esc(u.name||'')}</td><td><b>${esc(u.username||'')}</b></td><td>${u.active?'<span class="pill">Active</span>':'<span class="pill" style="background:#fde8e7;color:#a22">Inactive</span>'}</td><td>${(u.permissions||[]).map(k=>esc(moduleNames[k]||k)).join(', ')||'None'}</td><td><button class="btn small gray" onclick="editUserAccess('${u.uid}')">Edit</button> <button class="btn small red" onclick="deleteUserAccess('${u.uid}')">Deactivate</button></td></tr>`);
+ table('userAccessTable',['Employee','User ID','Status','Allowed Modules','Action'],rows);
+}
+async function loadUserAccess(){
+ try{const snap=await firestore.collection('employees').get();userAccess=snap.docs.map(d=>({uid:d.id,...d.data()}));renderUserAccess();}
+ catch(e){cloudStatus('Staff list load nahi hui: '+(e.message||e.code),true);}
+}
+const creatorApp=firebase.apps.find(a=>a.name==='KhaoGaliStaffCreator')||firebase.initializeApp(firebaseConfig,'KhaoGaliStaffCreator');
+const creatorAuth=creatorApp.auth();
+creatorAuth.setPersistence(firebase.auth.Auth.Persistence.NONE).catch(()=>{});
+document.getElementById('saveUserAccess').addEventListener('click',async()=>{
+ const name=val('uaName').trim(),username=val('uaUserId').trim().toLowerCase(),password=val('uaPassword'),id=val('uaEditId'),permissions=selectedPermissions(),active=val('uaActive')==='true';
+ if(!name||!username)return alert('Employee Name aur User ID bharein.');
+ if(!/^[a-z0-9._-]{3,24}$/.test(username))return alert('User ID 3-24 characters ka ho; sirf a-z, 0-9, dot, underscore ya hyphen use karein.');
+ if(!permissions.length)return alert('Kam se kam ek module permission select karein.');
+ const btn=document.getElementById('saveUserAccess');btn.disabled=true;
+ try{
+  if(id){
+   const old=userAccess.find(x=>x.uid===id);if(!old)return alert('Staff record nahi mila.');
+   const update={name,username:old.username,active,permissions,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+   await firestore.collection('employees').doc(id).update(update);
+   alert('Staff profile update ho gaya. Password change karne ke liye employee ka alag password-reset flow abhi available nahi hai.');
+  }else{
+   if(password.length<6)return alert('Naye staff ke liye kam se kam 6 character ka Password banayein.');
+   const email=internalStaffEmail(username);
+   if(userAccess.some(x=>(x.username||'').toLowerCase()===username))return alert('Ye User ID pehle se use ho rahi hai.');
+   const cred=await creatorAuth.createUserWithEmailAndPassword(email,password);
+   const uid=cred.user.uid;
+   await firestore.collection('employees').doc(uid).set({name,username,active,permissions,role:'employee',createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:auth.currentUser.uid});
+   await creatorAuth.signOut();
+   alert('Staff login ban gaya. User ID aur Password employee ko de dein.');
+  }
+  clearUserAccessForm();await loadUserAccess();
+ }catch(e){console.error(e);alert('Staff account save nahi hua: '+(e.message||e.code)+'. Firestore Rules / Firebase Auth Email-Password setting check karein.');}
+ finally{btn.disabled=false;}
+});
+window.editUserAccess=uid=>{const u=userAccess.find(x=>x.uid===uid);if(!u)return;set('uaName',u.name||'');set('uaUserId',u.username||'');set('uaUserId',u.username||'');set('uaPassword','');set('uaActive',String(!!u.active));set('uaEditId',u.uid);document.querySelectorAll('#permissionChecks input[type=checkbox]').forEach(x=>x.checked=(u.permissions||[]).includes(x.value));document.getElementById('saveUserAccess').textContent='Update Staff Profile';document.getElementById('uaPasswordHint').textContent='(password update abhi supported nahi)';show('settings');window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteUserAccess=async uid=>{if(!confirm('Is staff account ko deactivate karein? Employee login block ho jayega.'))return;try{await firestore.collection('employees').doc(uid).update({active:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await loadUserAccess()}catch(e){alert('Deactivate nahi hua: '+(e.message||e.code))}};
 document.getElementById('resetUserAccess').addEventListener('click',clearUserAccessForm);
-
-function show(page){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='cash')renderCash();if(page==='stock')renderStock();if(page==='staff')renderStaff();if(page==='expenses')renderExpenses();if(page==='cogs')renderCogs();if(page==='reports')renderReports()}
+function show(page){if(window.__employeeSession&&(!((window.__employeeSession.permissions||[]).includes(page))||page==='settings'))return;if(!window.__employeeSession&&page==='settings')loadUserAccess();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='cash')renderCash();if(page==='stock')renderStock();if(page==='staff')renderStaff();if(page==='expenses')renderExpenses();if(page==='cogs')renderCogs();if(page==='reports')renderReports()}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)show(b.dataset.page)});
 
 document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
 function renderDash(){
  let d=val('dashDate')||today(),m=d.slice(0,7),c=db.cash.find(x=>x.date===d)||{},cc=cashCalc(c);
  let todayEx=db.expenses.filter(x=>x.date===d).reduce((a,x)=>a+n(x.amount),0);
- let todayEarning=cc.actual;
- let todayPurchase=n(c.purchase)+n(c.cashPurchase),todaySalary=n(c.salary),todayAdvance=n(c.advancePaid),todayTotalExpense=todayPurchase+todayEx+todaySalary+todayAdvance,todayNet=todayEarning-todayTotalExpense;
  let mc=monthSum(db.cash,'date',m),me=monthSum(db.expenses,'date',m),sum=k=>mc.reduce((a,x)=>a+n(x[k]),0);
  let monthSale=sum('paytm')+sum('card')+sum('cash')+sum('pending')+sum('swiggy')+sum('zomato');
- let monthPurchase=sum('purchase')+sum('cashPurchase');
  let monthEx=me.reduce((a,x)=>a+n(x.amount),0),cg=db.cogs[m]||{},cogsCost=n(cg.opening)+n(cg.purchases)-n(cg.closing);
  let estimatedProfit=n(cg.sales)-cogsCost-monthEx;
  document.getElementById('dashMetrics').innerHTML=[
- metric("TOTAL EARNING (Actual Sale)",money(todayEarning)),
- metric("TOTAL EXPENSE (Purchase + Cash Purchase + Expense + Salary + Advance)",money(todayTotalExpense)),
- metric("NET BALANCE (Earning − Expense)",(todayNet<0?"− ":"+ ")+money(Math.abs(todayNet))),
  metric("Total Sale Today",money(n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending))),
  metric("Today's Swiggy + Zomato",money(n(c.swiggy)+n(c.zomato))),
  metric("Today's Expenses",money(todayEx)),
  metric("Cash in Hand (calculated)",money(cc.close)),
  metric("MTD Total Sale (incl. platforms)",money(monthSale)),
- metric("MTD Purchase (Purchase + Cash Purchase)",money(monthPurchase)),
  metric("MTD Expenses",money(monthEx)),
  metric("MTD COGS",money(cogsCost)),
  metric("Estimated Profit*",money(estimatedProfit))
@@ -281,14 +326,14 @@ function renderDash(){
  if(!alerts.length)table('dashStockAlerts',['Item','Closing Stock','Status'],['<tr><td colspan="3" class="muted">No zero-stock items</td></tr>']);
 }
 document.getElementById('dashDate').value=today();document.getElementById('refreshDash').onclick=renderDash;
-function renderCash(){let rows=db.cash.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(c=>{let z=cashCalc(c);return `<tr><td>${c.date}</td><td>${money(c.opening)}</td><td>${money(c.paytm)}</td><td>${money(c.card)}</td><td>${money(c.cash)}</td><td>${money(c.swiggy)}</td><td>${money(c.zomato)}</td><td>${money(c.pending)}</td><td>${money(z.actual)}</td><td>${money(c.purchase)}</td><td>${money(c.cashPurchase)}</td><td>${money(c.vendor)}</td><td>${money(c.expense)}</td><td>${money(c.salary)}</td><td>${money(c.tipDigital)}</td><td>${money(c.pendingCashPaid)}</td><td>${money(z.total)}</td><td>${money(z.close)}</td><td><button class="btn small gray" onclick="editCash('${c.date}')">Edit</button> <button class="btn small red" onclick="del('cash','${c.date}')">×</button></td></tr>`});table('cashTable',['Date','Opening','Paytm','Card','Cash Sale','Swiggy','Zomato','Pending','Actual Sale','Purchase','Cash Purchase','Vendor Pay','Cash Expense','Salary/Tip','Tip Paytm/Card','Pending Paid Cash','Total Cash','Closing Cash','Action'],rows);
-let m=monthNow(),a=monthSum(db.cash,'date',m),sum=k=>a.reduce((t,x)=>t+n(x[k]),0);document.getElementById('mtdMetrics').innerHTML=[metric('SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('PURCHASE',money(sum('purchase')+sum('cashPurchase'))),metric('CASH EXPENSE',money(sum('expense'))),metric('VENDOR CASH PAYMENT',money(sum('vendor'))),metric('SALARY / TIP / COMMISSION',money(sum('salary'))),metric('SWIGGY SALE',money(sum('swiggy'))),metric('ZOMATO SALE',money(sum('zomato')))].join('');previewCash()}
+function renderCash(){let rows=db.cash.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(c=>{let z=cashCalc(c);return `<tr><td>${c.date}</td><td>${money(c.opening)}</td><td>${money(c.paytm)}</td><td>${money(c.card)}</td><td>${money(c.cash)}</td><td>${money(c.swiggy)}</td><td>${money(c.zomato)}</td><td>${money(c.pending)}</td><td>${money(z.actual)}</td><td>${money(c.purchase)}</td><td>${money(c.cashPurchase)}</td><td>${money(c.vendor)}</td><td>${money(c.expense)}</td><td>${money(c.salary)}</td><td>${money(z.total)}</td><td>${money(z.close)}</td><td><button class="btn small gray" onclick="editCash('${c.date}')">Edit</button> <button class="btn small red" onclick="del('cash','${c.date}')">×</button></td></tr>`});table('cashTable',['Date','Opening','Paytm','Card','Cash Sale','Swiggy','Zomato','Pending','Actual Sale','Purchase','Cash Purchase','Vendor Pay','Cash Expense','Salary/Tip','Total Cash','Closing Cash','Action'],rows);
+let m=monthNow(),a=monthSum(db.cash,'date',m),sum=k=>a.reduce((t,x)=>t+n(x[k]),0);document.getElementById('mtdMetrics').innerHTML=[metric('SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('PURCHASE',money(sum('purchase')+sum('cashPurchase'))),metric('CASH EXPENSE',money(sum('expense'))),metric('SALARY / TIP / COMMISSION',money(sum('salary'))),metric('SWIGGY SALE',money(sum('swiggy'))),metric('ZOMATO SALE',money(sum('zomato')))].join('');previewCash()}
 function previewCash(){let c=readCash(),z=cashCalc(c);set('cTotalSaleToday',z.mainSale);document.getElementById('cashPreview').innerHTML=[metric('Actual Sale',money(z.actual)),metric('Total Cash',money(z.total)),metric('Closing Cash',money(z.close))].join('')}
-function readCash(){return {date:val('cDate'),opening:num('cOpening'),paytm:num('cPaytm'),card:num('cCard'),cash:num('cCash'),swiggy:num('cSwiggy'),zomato:num('cZomato'),pending:num('cPending'),purchase:num('cPurchase'),cashPurchase:num('cCashPurchase'),vendor:num('cVendor'),expense:num('cExpense'),salary:num('cSalary'),advancePaid:num('cAdvancePaid'),tipDigital:num('cTipDigital'),pendingCashPaid:num('cPendingCashPaid')}}
-function editCash(d){let c=db.cash.find(x=>x.date===d);if(!c)return;set('cDate',c.date);for(let k of ['opening','paytm','card','cash','swiggy','zomato','pending','purchase','cashPurchase','vendor','expense','salary','advancePaid','tipDigital','pendingCashPaid'])set('c'+k[0].toUpperCase()+k.slice(1),c[k]||0);previewCash();show('cash')}
+function readCash(){return {date:val('cDate'),opening:num('cOpening'),paytm:num('cPaytm'),card:num('cCard'),cash:num('cCash'),swiggy:num('cSwiggy'),zomato:num('cZomato'),pending:num('cPending'),purchase:num('cPurchase'),cashPurchase:num('cCashPurchase'),vendor:num('cVendor'),expense:num('cExpense'),salary:num('cSalary')}}
+function editCash(d){let c=db.cash.find(x=>x.date===d);if(!c)return;set('cDate',c.date);for(let k of ['opening','paytm','card','cash','swiggy','zomato','pending','purchase','cashPurchase','vendor','expense','salary'])set('c'+k[0].toUpperCase()+k.slice(1),c[k]||0);previewCash();show('cash')}
 document.getElementById('saveCash').onclick=()=>{let c=readCash();if(!c.date)return alert('Date select karein');let ex=db.expenses.filter(x=>x.date===c.date&&x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0);if(ex)c.expense=ex;db.cash=db.cash.filter(x=>x.date!==c.date);db.cash.push(c);save()};
-document.getElementById('clearCash').onclick=()=>{document.querySelectorAll('#cash input').forEach(x=>{if(x.dataset.inlineCalc==='1')x.value=0});set('cDate',today());previewCash()};
-['cOpening','cPaytm','cCard','cCash','cSwiggy','cZomato','cPending','cPurchase','cCashPurchase','cVendor','cExpense','cSalary','cAdvancePaid','cTipDigital','cPendingCashPaid'].forEach(id=>document.getElementById(id).addEventListener('input',previewCash));
+document.getElementById('clearCash').onclick=()=>{document.querySelectorAll('#cash input').forEach(x=>{if(x.type==='number')x.value=0});set('cDate',today());previewCash()};
+['cOpening','cPaytm','cCard','cCash','cSwiggy','cZomato','cPending','cPurchase','cCashPurchase','cVendor','cExpense','cSalary'].forEach(id=>document.getElementById(id).addEventListener('input',previewCash));
 function renderStock(){
   // Build a 20-line purchase grid; values are entered directly into the table.
   let inputs=Array.from({length:20},(_,i)=>`<tr><td>${i+1}</td><td><input type="date" id="bpDate${i}" value="${today()}"></td><td><input id="bpItem${i}" placeholder="Item name"></td><td><input type="number" step="0.01" id="bpQty${i}" placeholder="Qty"></td><td><input id="bpUnit${i}" placeholder="pcs / kg / bottle"></td></tr>`).join('');
@@ -317,47 +362,8 @@ document.getElementById('cogsMonth').value=monthNow();document.getElementById('s
 document.getElementById('addCogsPurchase').onclick=()=>{let x={id:crypto.randomUUID(),date:val('crDate')||today(),vendor:val('crVendor'),invoice:val('crInvoice'),category:val('crCategory'),item:val('crItem'),amount:num('crAmount')};if(!x.item||x.amount<=0)return alert('Item aur amount bharein');db.cogsPurchases.push(x);save()};
 function reportRange(){let from=val('reportFrom')||monthNow()+'-01',to=val('reportTo')||today();if(from>to)throw new Error('From Date, To Date se aage nahi ho sakti.');return {from,to}}
 function between(arr,key,from,to){return arr.filter(x=>x[key]>=from&&x[key]<=to)}
-function renderReports(){let {from,to}=reportRange(),c=between(db.cash,'date',from,to),e=between(db.expenses,'date',from,to),p=between(db.cogsPurchases,'date',from,to),sum=k=>c.reduce((a,x)=>a+n(x[k]),0);document.getElementById('reportMetrics').innerHTML=[metric('TOTAL SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('Swiggy',money(sum('swiggy'))),metric('Zomato',money(sum('zomato'))),metric('Purchase',money(sum('purchase')+sum('cashPurchase'))),metric('Cash Expenses',money(e.filter(x=>x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0))),metric('Vendor Cash Payment',money(sum('vendor'))),metric('All Expenses',money(e.reduce((a,x)=>a+n(x.amount),0))),metric('COGS Purchases',money(p.reduce((a,x)=>a+n(x.amount),0)))].join('');let heads=[...new Set(e.map(x=>x.head))];table('reportExpenseTable',['Expense Head','Total'],heads.map(h=>`<tr><td>${esc(h)}</td><td>${money(e.filter(x=>x.head===h).reduce((a,x)=>a+n(x.amount),0))}</td></tr>`));table('reportSalaryTable',['Employee','Department','Gross','Net'],db.employees.map(x=>{let z=payroll(x,from,to);return `<tr><td>${esc(x.name)}</td><td>${esc(x.dept)}</td><td>${money(z.gross)}</td><td>${money(z.net)}</td></tr>`}))}
-document.getElementById('makeReport').onclick=()=>{const b=document.getElementById('makeReport'),s=document.getElementById('reportStatus');try{b.disabled=true;b.textContent='Preparing Preview...';s.textContent='';renderReports();buildReportPreview();s.textContent='✓ Preview taiyar hai. Check karke Download Selected Excel Report dabayein.';document.getElementById('reportPreview').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){s.textContent='Preview nahi ban saka: '+(e&&e.message?e.message:'Unknown error');alert(s.textContent)}finally{b.disabled=false;b.textContent='Generate Report'}};
-
-function buildReportPreview(){
- const {from,to}=reportRange(),section=val('reportSection'),cash=between(db.cash,'date',from,to).slice().sort((a,b)=>a.date.localeCompare(b.date));
- let headers=[],rows=[],title='';
- const add=(h,r)=>{headers=h;rows=r;};
- if(section==='dailycash'){
-  title='DAILY CASH & MTD';
-  add(['Date','Opening','Paytm','Card','Cash','Swiggy','Zomato','Pending Bills','Total Sale','Purchase','Cash Purchase','Vendor Payment','Cash Expense','Salary/Tip','Advance Paid','Tip Paytm/Card','Pending Paid Cash','Closing Cash'],
-   cash.map(c=>{let z=cashCalc(c);return [c.date,n(c.opening),n(c.paytm),n(c.card),n(c.cash),n(c.swiggy),n(c.zomato),n(c.pending),z.mainSale,n(c.purchase),n(c.cashPurchase),n(c.vendor),n(c.expense),n(c.salary),z.close]}));
-  const sums=k=>cash.reduce((a,c)=>a+n(c[k]),0);
-  rows.push([],['MTD SUMMARY','AMOUNT'],['SALE',sums('paytm')+sums('card')+sums('cash')+sums('pending')],['PURCHASE',sums('purchase')+sums('cashPurchase')],['EXPENSE',sums('expense')],['SWIGGY',sums('swiggy')],['ZOMATO',sums('zomato')]);
- }else if(section==='dailysale'){
-  title='DAILY SALE REPORT';add(['Date','Paytm','Card','Cash','Pending Bills','Total Sale','Swiggy','Zomato','ACTUAL SALE'],cash.map(c=>[c.date,n(c.paytm),n(c.card),n(c.cash),n(c.pending),n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),n(c.swiggy),n(c.zomato),n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending)+n(c.swiggy)+n(c.zomato)]));
- }else if(section==='otherreports'){
-  title='PURCHASE / CASH PURCHASE / CASH EXPENSE / SALARY REPORT';
-  add(['Date','Purchase','Cash Purchase','Cash Expense','Salary / Tip / Commission'],cash.map(c=>[c.date,n(c.purchase),n(c.cashPurchase),n(c.expense),n(c.salary)]));
- }else if(section==='expenses'){
-  title='EXPENSES REPORT';const a=between(db.expenses,'date',from,to);add(['Date','Head','Amount','Mode','Remarks'],a.map(x=>[x.date,x.head,n(x.amount),x.mode,x.remark||'']));
- }else if(section==='attendance'){
-  title='ATTENDANCE REPORT';const a=between(db.attendance,'date',from,to);add(['Date','Employee','Status'],a.map(x=>[x.date,db.employees.find(e=>e.id===x.emp)?.name||'Deleted',x.status]));
- }else if(section==='salary'){
-  title='SALARY REPORT';add(['Employee','Department','Monthly Salary','Present','Absent','Half Day','Advance','Extra Days','Final Salary'],db.employees.map(e=>{let z=payroll(e,from,to);return [e.name,e.dept,n(e.salary),z.p,z.ab,z.h,z.advance,z.extraDays,z.net]}));
- }else if(section==='stock'||section==='stocksummary'){
-  title=section==='stock'?'STOCK REGISTER':'STOCK SUMMARY';const purchases=between(db.purchases,'date',from,to),sales=between(db.stockSales,'date',from,to);add(['Date','Item','Type','Quantity'],[...purchases.map(x=>[x.date,x.item,'Purchase',n(x.qty)]),...sales.map(x=>[x.date,x.item,'Sale',n(x.qty)])]);
- }else if(section==='complete'){
-  title='COMPLETE REPORT';add(['Section','Records','Amount / Count'],[['Daily Cash',cash.length,cash.reduce((a,c)=>a+cashCalc(c).mainSale,0)],['Daily Sale',cash.length,cash.reduce((a,c)=>a+n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending)+n(c.swiggy)+n(c.zomato),0)],['Expenses',between(db.expenses,'date',from,to).length,between(db.expenses,'date',from,to).reduce((a,x)=>a+n(x.amount),0)],['Attendance',between(db.attendance,'date',from,to).length,'']]);
- }else{
-  title='REPORT PREVIEW';add(['Information'],[['Excel file mein selected section ka detailed data hoga.']]);
- }
- document.getElementById('reportPreviewTitle').textContent=title;
- document.getElementById('reportPreviewPeriod').textContent='Period: '+from+' to '+to;
- const tbl=document.getElementById('reportPreviewTable');
- tbl.innerHTML='<thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
- (rows.length?rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v===undefined||v===null?'':String(v))+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">No records for selected date range</td></tr>')+'</tbody>';
- document.getElementById('reportPreviewNote').textContent=rows.length+' preview row(s). Excel download karne ke liye neeche button dabayein.';
- document.getElementById('reportPreview').style.display='block';
- document.getElementById('downloadExcel').disabled=false;
-}
-
+function renderReports(){let {from,to}=reportRange(),c=between(db.cash,'date',from,to),e=between(db.expenses,'date',from,to),p=between(db.cogsPurchases,'date',from,to),sum=k=>c.reduce((a,x)=>a+n(x[k]),0);document.getElementById('reportMetrics').innerHTML=[metric('TOTAL SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('Swiggy',money(sum('swiggy'))),metric('Zomato',money(sum('zomato'))),metric('Purchase',money(sum('purchase')+sum('cashPurchase'))),metric('Cash Expenses',money(e.filter(x=>x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0))),metric('All Expenses',money(e.reduce((a,x)=>a+n(x.amount),0))),metric('COGS Purchases',money(p.reduce((a,x)=>a+n(x.amount),0)))].join('');let heads=[...new Set(e.map(x=>x.head))];table('reportExpenseTable',['Expense Head','Total'],heads.map(h=>`<tr><td>${esc(h)}</td><td>${money(e.filter(x=>x.head===h).reduce((a,x)=>a+n(x.amount),0))}</td></tr>`));table('reportSalaryTable',['Employee','Department','Gross','Net'],db.employees.map(x=>{let z=payroll(x,from,to);return `<tr><td>${esc(x.name)}</td><td>${esc(x.dept)}</td><td>${money(z.gross)}</td><td>${money(z.net)}</td></tr>`}))}
+document.getElementById('makeReport').onclick=()=>{try{renderReports()}catch(e){alert(e.message)}};
 document.getElementById('reportFrom').value=monthNow()+'-01';document.getElementById('reportTo').value=today();
 function exportExcelReport(){
  if(typeof XLSX==='undefined')return alert('Excel export library load nahi hui. Internet on karke page refresh karein.');
@@ -365,7 +371,7 @@ function exportExcelReport(){
  const styleSheet=(name,rows)=>{let headers=rows.length?Object.keys(rows[0]):['Information'];let data=[['KHAO GALI – SEC 60, GURUGRAM'],[name],['Period: '+from+' to '+to],headers,...(rows.length?rows.map(r=>headers.map(h=>{let v=r[h]??'';return (typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))?v.slice(8,10)+'-'+v.slice(5,7)+'-'+v.slice(0,4):v})):[['No records for selected date range']])];let ws=XLSX.utils.aoa_to_sheet(data),lastCol=Math.max(headers.length-1,0),lastRow=data.length-1;ws['!cols']=headers.map((h,i)=>({wch:Math.min(Math.max(16,String(h).length+4,...rows.map(r=>String(r[h]??'').length+2)),32)}));ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}},{s:{r:2,c:0},e:{r:2,c:lastCol}}];for(let c=0;c<=lastCol;c++){for(let r=0;r<3;r++){let a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s={fill:{fgColor:{rgb:r===0?'09243B':r===1?'00866A':'EAF1F6'}},font:{bold:true,color:{rgb:r<2?'FFFFFF':'18344A'},sz:r===0?16:r===1?13:10},alignment:{horizontal:'center',vertical:'center'}}}let h=XLSX.utils.encode_cell({r:3,c});if(ws[h])ws[h].s={fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center',vertical:'center'},border:{bottom:{style:'thin',color:{rgb:'00866A'}}}}}for(let r=4;r<=lastRow;r++)for(let c=0;c<=lastCol;c++){let a=XLSX.utils.encode_cell({r,c});if(ws[a]){let h=headers[c]||'';ws[a].s={font:{color:{rgb:'203448'}},alignment:{vertical:'center'},border:{bottom:{style:'hair',color:{rgb:'DCE5ED'}}}};if(typeof ws[a].v==='number'&&/(₹|amount|salary|sale|purchase|expense|balance|cash|cogs|advance|payment|profit|total)/i.test(h))ws[a].s.numFmt='₹#,##0.00';}}ws['!freeze']={xSplit:0,ySplit:4};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:Math.max(3,lastRow),c:lastCol}})};return ws};
  const add=(name,rows)=>XLSX.utils.book_append_sheet(wb,styleSheet(name,rows),name.slice(0,31));
  const cash=between(db.cash,'date',from,to).slice().sort((a,b)=>a.date.localeCompare(b.date));
- const cashRows=cash.map(c=>{let z=cashCalc(c);return {Date:c.date,'Opening Balance':n(c.opening),'Paytm Sale':n(c.paytm),'Card Sale':n(c.card),'Cash Sale':n(c.cash),'Swiggy Sale':n(c.swiggy),'Zomato Sale':n(c.zomato),'Pending Bills':n(c.pending),'Total Sale Today':z.mainSale,'Actual Sale Incl Platforms':z.actual,'Purchase':n(c.purchase),'Cash Purchase':n(c.cashPurchase),'Vendor Cash Payment':n(c.vendor),'Cash Expense':n(c.expense),'Salary Tip Commission':n(c.salary),'Advance Paid Today':n(c.advancePaid),'Tip Received on Paytm/Card':n(c.tipDigital),'Pending Bills Paid Today in Cash':n(c.pendingCashPaid),'Total Cash':z.total,'Closing Cash':z.close}});
+ const cashRows=cash.map(c=>{let z=cashCalc(c);return {Date:c.date,'Opening Balance':n(c.opening),'Paytm Sale':n(c.paytm),'Card Sale':n(c.card),'Cash Sale':n(c.cash),'Swiggy Sale':n(c.swiggy),'Zomato Sale':n(c.zomato),'Pending Bills':n(c.pending),'Total Sale Today':z.mainSale,'Actual Sale Incl Platforms':z.actual,'Purchase':n(c.purchase),'Cash Purchase':n(c.cashPurchase),'Vendor Cash Payment':n(c.vendor),'Cash Expense':n(c.expense),'Salary Tip Commission':n(c.salary),'Total Cash':z.total,'Closing Cash':z.close}});
  const expenses=between(db.expenses,'date',from,to).map(x=>({Date:x.date,'Expense Head':x.head,Amount:n(x.amount),'Payment Mode':x.mode,Remarks:x.remark||''}));
  const attendance=between(db.attendance,'date',from,to).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({Date:x.date,Employee:db.employees.find(e=>e.id===x.emp)?.name||'Deleted',Department:db.employees.find(e=>e.id===x.emp)?.dept||'',Status:x.status}));
  const salary=db.employees.map(e=>{let z=payroll(e,from,to);return {Employee:e.name,Department:e.dept,'Monthly Salary':n(e.salary),'Salary Days':n(e.salaryDays)||30,'Per Day Salary':z.perDay,'Present Days':z.p,'Absent Days':z.ab,'Half Days':z.h,'Weekly Off':z.wo,'Advance':z.advance,'Extra Duty Days':z.extraDays,'Extra Duty Amount':z.extra,'Final Salary':z.net}});
@@ -376,79 +382,14 @@ function exportExcelReport(){
  const stockSummary=stockItems.map(i=>{let op=(db.openingStock||[]).filter(x=>x.item===i).reduce((a,x)=>a+n(x.qty),0),pu=purchases.filter(x=>x.Item===i).reduce((a,x)=>a+n(x.Quantity),0),sa=sales.filter(x=>x.Item===i).reduce((a,x)=>a+n(x.Quantity),0);return {Item:i,'Opening Stock':op,'Purchase in Period':pu,'Sale in Period':sa,'Closing Stock':op+pu-sa}});
  const cogsPurchases=between(db.cogsPurchases,'date',from,to).map(x=>({Date:x.date,Vendor:x.vendor||'','Invoice No':x.invoice||'',Category:x.category||'',Item:x.item,Amount:n(x.amount)}));
  const cogsMonths=Object.entries(db.cogs||{}).filter(([m])=>m+'-01'<=to&&m+'-31'>=from).map(([m,c])=>{let cost=n(c.opening)+n(c.purchases)-n(c.closing);return {'Report Month':m,'Prepared By':c.by||'','Net Food Sales':n(c.sales),'Opening Stock Value':n(c.opening),'Total Purchases Value':n(c.purchases),'Closing Stock Value':n(c.closing),COGS:cost,'COGS %':n(c.sales)?cost/n(c.sales)*100:0}});
- const mtd=[{'From Date':from,'To Date':to,'Total Sale (Paytm+Card+Cash+Pending)':cashRows.reduce((a,x)=>a+x['Total Sale Today'],0),'Swiggy Sale':cashRows.reduce((a,x)=>a+x['Swiggy Sale'],0),'Zomato Sale':cashRows.reduce((a,x)=>a+x['Zomato Sale'],0),'Purchase':cashRows.reduce((a,x)=>a+x.Purchase+x['Cash Purchase'],0),'Vendor Cash Payment':cashRows.reduce((a,x)=>a+x['Vendor Cash Payment'],0),'All Expenses':expenses.reduce((a,x)=>a+x.Amount,0)}];
+ const mtd=[{'From Date':from,'To Date':to,'Total Sale (Paytm+Card+Cash+Pending)':cashRows.reduce((a,x)=>a+x['Total Sale Today'],0),'Swiggy Sale':cashRows.reduce((a,x)=>a+x['Swiggy Sale'],0),'Zomato Sale':cashRows.reduce((a,x)=>a+x['Zomato Sale'],0),'Purchase':cashRows.reduce((a,x)=>a+x.Purchase+x['Cash Purchase'],0),'All Expenses':expenses.reduce((a,x)=>a+x.Amount,0)}];
  const cogsCombined=[...cogsMonths.map(x=>({'Record Type':'COGS Summary',...x})),...cogsPurchases.map(x=>({'Record Type':'Purchase Detail',...x}))];
- const sumCash=k=>cash.reduce((a,x)=>a+n(x[k]),0);
- const dailySaleRows=cash.map(c=>({Date:c.date,'Paytm Sale':n(c.paytm),'Card Sale':n(c.card),'Cash Sale':n(c.cash),'Pending Bills':n(c.pending),'Total Sale (Including Pending Bills)':n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),'Swiggy Sale':n(c.swiggy),'Zomato Sale':n(c.zomato),'ACTUAL SALE (All Channels)':n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending)+n(c.swiggy)+n(c.zomato)}));
- const purchaseRows=cash.map(c=>({Date:c.date,Purchase:n(c.purchase)}));
- const cashPurchaseRows=cash.map(c=>({Date:c.date,'Cash Purchase':n(c.cashPurchase)}));
- const cashExpenseRows=cash.map(c=>({Date:c.date,'Cash Expense':n(c.expense)}));
- const salaryTipRows=cash.map(c=>({Date:c.date,'Salary / Tip / Commission':n(c.salary)}));
- const addDailyCashMtd=()=>{
-  const cashHeaders=Object.keys(cashRows[0]||{'Date':'','Opening Balance':''});
-  const mtdRows=[
-   ['SALE',sumCash('paytm')+sumCash('card')+sumCash('cash')+sumCash('pending')],
-   ['PURCHASE',sumCash('purchase')+sumCash('cashPurchase')],
-   ['EXPENSE',sumCash('expense')],
-   ['SWIGGY',sumCash('swiggy')],
-   ['ZOMATO',sumCash('zomato')]
-  ];
-  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['DAILY CASH REPORT'],['Period: '+from+' to '+to],cashHeaders,...cashRows.map(r=>cashHeaders.map(h=>r[h]??'')),[],['MTD SUMMARY'],['Period: '+from+' to '+to],['PARTICULARS','AMOUNT'],...mtdRows];
-  const ws=XLSX.utils.aoa_to_sheet(aoa),cashHead=3,cashStart=4,mtdTitle=cashStart+cashRows.length+1,mtdPeriod=mtdTitle+1,mtdHead=mtdTitle+2,mtdStart=mtdHead+1;
-  const maxCols=Math.max(cashHeaders.length,2),lastCol=maxCols-1;
-  ws['!cols']=Array.from({length:maxCols},(_,i)=>({wch:i===0?16:Math.min(i<2?24:20,28)}));
-  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}},{s:{r:2,c:0},e:{r:2,c:lastCol}},{s:{r:mtdTitle,c:0},e:{r:mtdTitle,c:1}},{s:{r:mtdPeriod,c:0},e:{r:mtdPeriod,c:1}}];
-  const cell=(r,c)=>XLSX.utils.encode_cell({r,c}),paint=(r,c,style)=>{const a=cell(r,c);if(ws[a])ws[a].s=style};
-  const dark={fill:{fgColor:{rgb:'123047'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center',vertical:'center'}};
-  const green={fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center',vertical:'center'}};
-  const pale={fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'},sz:10},alignment:{horizontal:'center',vertical:'center'}};
-  const head={fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{bottom:{style:'medium',color:{rgb:'00866A'}}}};
-  const body={font:{color:{rgb:'203448'}},alignment:{vertical:'center'},border:{bottom:{style:'thin',color:{rgb:'DCE5ED'}}}};
-  for(let c=0;c<maxCols;c++)paint(0,c,dark);
-  for(let c=0;c<maxCols;c++){paint(1,c,green);paint(2,c,pale)}
-  for(let c=0;c<cashHeaders.length;c++)paint(cashHead,c,head);
-  for(let r=cashStart;r<cashStart+cashRows.length;r++)for(let c=0;c<cashHeaders.length;c++){const a=cell(r,c);if(ws[a]){ws[a].s={...body};if(typeof ws[a].v==='number'&&c>0)ws[a].s.numFmt='₹#,##0.00'}}
-  for(let c=0;c<2;c++){paint(mtdTitle,c,green);paint(mtdPeriod,c,pale);paint(mtdHead,c,head)}
-  for(let r=mtdStart;r<mtdStart+mtdRows.length;r++){paint(r,0,{...body,font:{bold:true,color:{rgb:'123047'}}});paint(r,1,{...body,font:{bold:true,color:{rgb:'00866A'}},alignment:{horizontal:'right'},numFmt:'₹#,##0.00'})}
-  ws['!rows']=[];ws['!rows'][0]={hpt:28};[1,mtdTitle].forEach(r=>ws['!rows'][r]={hpt:24});[cashHead,mtdHead].forEach(r=>ws['!rows'][r]={hpt:30});
-  ws['!freeze']={xSplit:0,ySplit:cashHead+1};
-  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:cashHead,c:0},e:{r:Math.max(cashHead,cashHead+cashRows.length),c:cashHeaders.length-1}})};
-  XLSX.utils.book_append_sheet(wb,ws,'Daily Cash & MTD');
- };
- const addOtherReports=()=>{
-  const blocks=[
-   {title:'PURCHASE REPORT',rows:cash.map(c=>[c.date,'Purchase',n(c.purchase),''])},
-   {title:'CASH PURCHASE REPORT',rows:cash.map(c=>[c.date,'Cash Purchase',n(c.cashPurchase),''])},
-   {title:'CASH EXPENSE REPORT',rows:cash.map(c=>[c.date,'Cash Expense',n(c.expense),''])},
-   {title:'SALARY / TIP / COMMISSION REPORT',rows:cash.map(c=>[c.date,'Salary / Tip / Commission',n(c.salary),''])}
-  ];
-  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['PURCHASE, CASH PURCHASE, CASH EXPENSE & SALARY REPORT'],['Period: '+from+' to '+to]];
-  const sectionRows=[];
-  for(const b of blocks){aoa.push([], [b.title], ['Date','Particulars','Amount','Remarks']);const titleRow=aoa.length-2,headRow=aoa.length-1,start=aoa.length;for(const r of b.rows)aoa.push(r);sectionRows.push({titleRow,headRow,start,end:aoa.length-1});}
-  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:16},{wch:34},{wch:18},{wch:28}];
-  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:3}},{s:{r:1,c:0},e:{r:1,c:3}},{s:{r:2,c:0},e:{r:2,c:3}},...sectionRows.map(x=>({s:{r:x.titleRow,c:0},e:{r:x.titleRow,c:3}}))];
-  const paint=(r,c,style)=>{const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=style};
-  const dark={fill:{fgColor:{rgb:'123047'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center',vertical:'center'}};
-  const green={fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center',vertical:'center'}};
-  const pale={fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center',vertical:'center'}};
-  const head={fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center',vertical:'center'},border:{bottom:{style:'medium',color:{rgb:'00866A'}}}};
-  for(let c=0;c<4;c++){paint(0,c,dark);paint(1,c,green);paint(2,c,pale)}
-  for(const b of sectionRows){for(let c=0;c<4;c++){paint(b.titleRow,c,green);paint(b.headRow,c,head)}for(let r=b.start;r<=b.end;r++)for(let c=0;c<4;c++){const a=XLSX.utils.encode_cell({r,c});if(ws[a]){ws[a].s={font:{color:{rgb:'203448'}},border:{bottom:{style:'thin',color:{rgb:'DCE5ED'}}},alignment:{vertical:'center'}};if(c===2){ws[a].s.numFmt='₹#,##0.00';ws[a].s.alignment={horizontal:'right',vertical:'center'}}}}}
-  ws['!rows']=[];ws['!rows'][0]={hpt:28};ws['!rows'][1]={hpt:24};
-  XLSX.utils.book_append_sheet(wb,ws,'Other Reports');
- };
- const map={
-  dailysale:[['Daily Sale',dailySaleRows]],
-  otherreports:[],
-  expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]
- };
- if(section==='complete'){addDailyCashMtd();for(let k of ['dailysale','expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows);addOtherReports()}
- else if(section==='dailycash'){addDailyCashMtd()}
- else if(section==='otherreports'){addOtherReports()}
+ const map={dailycash:[['Daily Cash & MTD',cashRows]],expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]};
+ if(section==='complete'){for(let k of ['dailycash','expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows)}
  else {let items=map[section];if(!items)return alert('Report section select karein');for(let [name,rows] of items)add(name,rows)}
  XLSX.writeFile(wb,`KHAO_GALI_${section.toUpperCase()}_${from}_TO_${to}.xlsx`);
 }
-document.getElementById('downloadExcel').disabled=true;document.getElementById('downloadExcel').onclick=()=>{if(document.getElementById('reportPreview').style.display==='none')return alert('Pehle Generate Report dabakar preview banayein.');exportExcelReport()};
+document.getElementById('downloadExcel').onclick=exportExcelReport;
 function del(arr,id){if(!confirm('Is entry ko delete karein?'))return;db[arr]=db[arr].filter(x=>x.id!==id);save()}
 window.del=del;window.editCash=editCash;
 document.getElementById('exportBackup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KHAO_GALI_Backup_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
@@ -458,43 +399,4 @@ function renderAll(){renderDash();renderCash();renderStock();renderStaff();rende
 for(let id of ['cDate','pDate','sDate','xDate','attDate','crDate'])if(document.getElementById(id))set(id,today());
 set('cDate',today());renderAll();renderUserAccess();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
-// Excel-style inline arithmetic for every editable numeric amount/quantity field.
-(function(){
- function prepare(root){
-  (root||document).querySelectorAll('input[type="number"]:not([readonly])').forEach(el=>{
-   // Sales entry fields are intentionally kept as plain numeric entry fields; Pending Bills supports calculation.
-   const salesFields=['cPaytm','cCard','cCash','cSwiggy','cZomato']; // cPending is deliberately NOT excluded: Pending Bills has calculator support.
-   if(salesFields.includes(el.id)) return;
-   el.type='text';
-   // Use the normal text keyboard so +, -, *, / and brackets are accessible on Android.
-   el.removeAttribute('inputmode');
-   el.setAttribute('inputmode','text');
-   el.dataset.inlineCalc='1';
-   if(!el.placeholder) el.placeholder='0 (500+200+300)';
-   el.title='Calculation: 500+200+300, 1000-200, 50*2 ya 500/2 likhein; field se bahar tap karein';
-  });
- }
- function calculateExpression(source){
-  const s=String(source).replace(/,/g,'').replace(/\s+/g,'');
-  if(!s || !/^[0-9.+\-*/()%]+$/.test(s)) return null;
-  let i=0;
-  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const op=s[i++],r=term();v=op==='+'?v+r:v-r;}return v;}
-  function term(){let v=factor();while(s[i]==='*'||s[i]==='/'){const op=s[i++],r=factor();if(op==='/'&&r===0)throw Error('Zero se divide nahi kar sakte');v=op==='*'?v*r:v/r;}return v;}
-  function factor(){if(s[i]==='+'){i++;return factor();}if(s[i]==='-'){i++;return -factor();}if(s[i]==='('){i++;const v=expr();if(s[i]!==')')throw Error('Bracket check karein');i++;return v;}let start=i;while(/[0-9.]/.test(s[i]||''))i++;if(start===i)throw Error('Calculation check karein');const v=Number(s.slice(start,i));if(!Number.isFinite(v))throw Error('Invalid number');return v;}
-  const result=expr();if(i!==s.length||!Number.isFinite(result))throw Error('Calculation check karein');return Math.round((result+Number.EPSILON)*100)/100;
- }
- prepare(document);
- new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(node=>{if(node.nodeType===1){prepare(node);}}))).observe(document.body,{childList:true,subtree:true});
- document.addEventListener('focusin',e=>{if(e.target.matches('input[data-inline-calc="1"]'))e.target.dataset.calcOriginal=e.target.value;});
- document.addEventListener('focusout',e=>{
-  const el=e.target;if(!el.matches('input[data-inline-calc="1"]'))return;
-  const raw=el.value.trim();if(!raw)return;
-  if(/[+\-*/()%]/.test(raw)){
-   try{const result=calculateExpression(raw);if(result===null)return;el.value=String(result);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
-   catch(err){el.setCustomValidity(err.message||'Calculation check karein');el.reportValidity();el.setCustomValidity('');}
-  }
- },true);
-})();
-
-
 </script></body></html>
