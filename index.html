@@ -39,17 +39,17 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 <div class="note">*Estimated Profit = COGS Net Food Sales − COGS − Expenses. Salary, tax, platform fees and unentered costs are not included. Stock Alert currently flags zero/negative stock only; reorder levels are not configured. Login Firebase se hota hai. Data abhi is browser mein local save hota hai; Cloud Sync agle setup step mein secure Firestore Rules ke baad enable hoga. Backup regularly lein.</div></section>
 
 <section id="cash" class="view"><h2>Daily Cash & MTD Report</h2><p class="sub">Daily entry aur workbook ke hisaab se MTD calculation</p>
-<div class="panel"><b>Daily Entry</b><div class="formgrid">
+<div class="panel"><b>Daily Entry</b><p class="sub">Amount field mein seedha calculation likhein, jaise 500+200+300. Field se bahar tap karte hi total aa jayega.</p><div class="formgrid">
 <div><label>Date</label><input type="date" id="cDate"></div><div><label>Opening Balance</label><input type="number" id="cOpening" value="0"></div>
 <div><label>Paytm Sale</label><input type="number" id="cPaytm" value="0"></div><div><label>Card Sale</label><input type="number" id="cCard" value="0"></div>
 <div><label>Cash Sale</label><input type="number" id="cCash" value="0"></div><div><label>Swiggy Sale</label><input type="number" id="cSwiggy" value="0"></div>
 <div><label>Zomato Sale</label><input type="number" id="cZomato" value="0"></div><div><label>Pending Bills</label><input type="number" id="cPending" value="0"></div><div><label>Total Sale Today (Auto)</label><input type="number" id="cTotalSaleToday" value="0" readonly></div>
 <div><label>Purchase</label><input type="number" id="cPurchase" value="0"></div><div><label>Cash Purchase</label><input type="number" id="cCashPurchase" value="0"></div>
 <div><label>Vendor Cash Payment</label><input type="number" id="cVendor" value="0"></div><div><label>Cash Expense (auto from Expenses)</label><input type="number" id="cExpense" value="0"></div>
-<div><label>Salary / Tip / Commission</label><input type="number" id="cSalary" value="0"></div></div>
+<div><label>Salary / Tip / Commission</label><input type="number" id="cSalary" value="0"></div><div><label>Advance Paid Today</label><input type="number" id="cAdvancePaid" value="0"></div></div>
 <div class="grid" id="cashPreview"></div><div class="actions"><button class="btn" id="saveCash">Save / Update Daily Entry</button><button class="btn gray" id="clearCash">Clear Form</button></div>
 </div><div class="panel"><b>Daily Records</b><div class="tablewrap"><table id="cashTable"></table></div></div><div class="panel"><b>MTD Report</b><div class="grid" id="mtdMetrics"></div></div>
-<div class="note">Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills; Swiggy/Zomato alag dikhte hain. Total Cash = Opening + Cash Sale. Closing Cash = Total Cash − Cash Purchase − Vendor Cash Payment − Cash Expense − Salary/Tip/Commission.</div></section>
+<div class="note">Actual Sale = Paytm + Card + Cash + Swiggy + Zomato + Pending Bills. MTD SALE = Paytm + Card + Cash + Pending Bills; Swiggy/Zomato alag dikhte hain. Total Cash = Opening + Cash Sale. Closing Cash = Total Cash − Cash Purchase − Vendor Cash Payment − Cash Expense − Salary/Tip/Commission − Advance Paid Today.</div></section>
 
 <section id="stock" class="view"><h2>Stock Register</h2><p class="sub">20 purchase lines, opening stock, 4 items ki date-wise sale entry aur automatic closing stock</p>
 <div class="panel"><b>Purchase Entry — ek saath 20 lines</b><div class="tablewrap"><table id="purchaseInputTable"></table></div><div class="actions"><button class="btn blue" id="saveBulkPurchases">Save All Purchase Lines</button><button class="btn gray" id="clearPurchaseLines">Clear Lines</button></div><div class="tablewrap"><table id="purchaseTable"></table></div></div>
@@ -231,7 +231,7 @@ function num(id){return n(val(id))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function table(id,heads,rows){document.getElementById(id).innerHTML='<thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ (rows.length?rows.join(''):'<tr><td colspan="'+heads.length+'" class="muted">No records yet</td></tr>')+'</tbody>'}
 function metric(label,value){return `<div class="card metric"><small>${label}</small><strong>${value}</strong></div>`}
-function cashCalc(c){let mainSale=n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),actual=mainSale+n(c.swiggy)+n(c.zomato),total=n(c.opening)+n(c.cash);let close=total-n(c.cashPurchase)-n(c.vendor)-n(c.expense)-n(c.salary);return {mainSale,actual,total,close}}
+function cashCalc(c){let mainSale=n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),actual=mainSale+n(c.swiggy)+n(c.zomato),total=n(c.opening)+n(c.cash);let close=total-n(c.cashPurchase)-n(c.vendor)-n(c.expense)-n(c.salary)-n(c.advancePaid);return {mainSale,actual,total,close}}
 function monthSum(arr,dateKey,month){return arr.filter(x=>(x[dateKey]||'').startsWith(month))}
 
 // Local employee access planner. Not an authentication system or server-side permission control.
@@ -254,11 +254,16 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)s
 function renderDash(){
  let d=val('dashDate')||today(),m=d.slice(0,7),c=db.cash.find(x=>x.date===d)||{},cc=cashCalc(c);
  let todayEx=db.expenses.filter(x=>x.date===d).reduce((a,x)=>a+n(x.amount),0);
+ let todayEarning=cc.actual;
+ let todayPurchase=n(c.purchase)+n(c.cashPurchase),todaySalary=n(c.salary),todayAdvance=n(c.advancePaid),todayTotalExpense=todayPurchase+todayEx+todaySalary+todayAdvance,todayNet=todayEarning-todayTotalExpense;
  let mc=monthSum(db.cash,'date',m),me=monthSum(db.expenses,'date',m),sum=k=>mc.reduce((a,x)=>a+n(x[k]),0);
  let monthSale=sum('paytm')+sum('card')+sum('cash')+sum('pending')+sum('swiggy')+sum('zomato');
  let monthEx=me.reduce((a,x)=>a+n(x.amount),0),cg=db.cogs[m]||{},cogsCost=n(cg.opening)+n(cg.purchases)-n(cg.closing);
  let estimatedProfit=n(cg.sales)-cogsCost-monthEx;
  document.getElementById('dashMetrics').innerHTML=[
+ metric("TOTAL EARNING (Actual Sale)",money(todayEarning)),
+ metric("TOTAL EXPENSE (Purchase + Cash Purchase + Expense + Salary + Advance)",money(todayTotalExpense)),
+ metric("NET BALANCE (Earning − Expense)",(todayNet<0?"− ":"+ ")+money(Math.abs(todayNet))),
  metric("Total Sale Today",money(n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending))),
  metric("Today's Swiggy + Zomato",money(n(c.swiggy)+n(c.zomato))),
  metric("Today's Expenses",money(todayEx)),
@@ -277,11 +282,11 @@ document.getElementById('dashDate').value=today();document.getElementById('refre
 function renderCash(){let rows=db.cash.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(c=>{let z=cashCalc(c);return `<tr><td>${c.date}</td><td>${money(c.opening)}</td><td>${money(c.paytm)}</td><td>${money(c.card)}</td><td>${money(c.cash)}</td><td>${money(c.swiggy)}</td><td>${money(c.zomato)}</td><td>${money(c.pending)}</td><td>${money(z.actual)}</td><td>${money(c.purchase)}</td><td>${money(c.cashPurchase)}</td><td>${money(c.vendor)}</td><td>${money(c.expense)}</td><td>${money(c.salary)}</td><td>${money(z.total)}</td><td>${money(z.close)}</td><td><button class="btn small gray" onclick="editCash('${c.date}')">Edit</button> <button class="btn small red" onclick="del('cash','${c.date}')">×</button></td></tr>`});table('cashTable',['Date','Opening','Paytm','Card','Cash Sale','Swiggy','Zomato','Pending','Actual Sale','Purchase','Cash Purchase','Vendor Pay','Cash Expense','Salary/Tip','Total Cash','Closing Cash','Action'],rows);
 let m=monthNow(),a=monthSum(db.cash,'date',m),sum=k=>a.reduce((t,x)=>t+n(x[k]),0);document.getElementById('mtdMetrics').innerHTML=[metric('SALE',money(sum('paytm')+sum('card')+sum('cash')+sum('pending'))),metric('PURCHASE',money(sum('purchase')+sum('cashPurchase'))),metric('CASH EXPENSE',money(sum('expense'))),metric('VENDOR CASH PAYMENT',money(sum('vendor'))),metric('SALARY / TIP / COMMISSION',money(sum('salary'))),metric('SWIGGY SALE',money(sum('swiggy'))),metric('ZOMATO SALE',money(sum('zomato')))].join('');previewCash()}
 function previewCash(){let c=readCash(),z=cashCalc(c);set('cTotalSaleToday',z.mainSale);document.getElementById('cashPreview').innerHTML=[metric('Actual Sale',money(z.actual)),metric('Total Cash',money(z.total)),metric('Closing Cash',money(z.close))].join('')}
-function readCash(){return {date:val('cDate'),opening:num('cOpening'),paytm:num('cPaytm'),card:num('cCard'),cash:num('cCash'),swiggy:num('cSwiggy'),zomato:num('cZomato'),pending:num('cPending'),purchase:num('cPurchase'),cashPurchase:num('cCashPurchase'),vendor:num('cVendor'),expense:num('cExpense'),salary:num('cSalary')}}
-function editCash(d){let c=db.cash.find(x=>x.date===d);if(!c)return;set('cDate',c.date);for(let k of ['opening','paytm','card','cash','swiggy','zomato','pending','purchase','cashPurchase','vendor','expense','salary'])set('c'+k[0].toUpperCase()+k.slice(1),c[k]||0);previewCash();show('cash')}
+function readCash(){return {date:val('cDate'),opening:num('cOpening'),paytm:num('cPaytm'),card:num('cCard'),cash:num('cCash'),swiggy:num('cSwiggy'),zomato:num('cZomato'),pending:num('cPending'),purchase:num('cPurchase'),cashPurchase:num('cCashPurchase'),vendor:num('cVendor'),expense:num('cExpense'),salary:num('cSalary'),advancePaid:num('cAdvancePaid')}}
+function editCash(d){let c=db.cash.find(x=>x.date===d);if(!c)return;set('cDate',c.date);for(let k of ['opening','paytm','card','cash','swiggy','zomato','pending','purchase','cashPurchase','vendor','expense','salary','advancePaid'])set('c'+k[0].toUpperCase()+k.slice(1),c[k]||0);previewCash();show('cash')}
 document.getElementById('saveCash').onclick=()=>{let c=readCash();if(!c.date)return alert('Date select karein');let ex=db.expenses.filter(x=>x.date===c.date&&x.mode==='Cash').reduce((a,x)=>a+n(x.amount),0);if(ex)c.expense=ex;db.cash=db.cash.filter(x=>x.date!==c.date);db.cash.push(c);save()};
-document.getElementById('clearCash').onclick=()=>{document.querySelectorAll('#cash input').forEach(x=>{if(x.type==='number')x.value=0});set('cDate',today());previewCash()};
-['cOpening','cPaytm','cCard','cCash','cSwiggy','cZomato','cPending','cPurchase','cCashPurchase','cVendor','cExpense','cSalary'].forEach(id=>document.getElementById(id).addEventListener('input',previewCash));
+document.getElementById('clearCash').onclick=()=>{document.querySelectorAll('#cash input').forEach(x=>{if(x.dataset.inlineCalc==='1')x.value=0});set('cDate',today());previewCash()};
+['cOpening','cPaytm','cCard','cCash','cSwiggy','cZomato','cPending','cPurchase','cCashPurchase','cVendor','cExpense','cSalary','cAdvancePaid'].forEach(id=>document.getElementById(id).addEventListener('input',previewCash));
 function renderStock(){
   // Build a 20-line purchase grid; values are entered directly into the table.
   let inputs=Array.from({length:20},(_,i)=>`<tr><td>${i+1}</td><td><input type="date" id="bpDate${i}" value="${today()}"></td><td><input id="bpItem${i}" placeholder="Item name"></td><td><input type="number" step="0.01" id="bpQty${i}" placeholder="Qty"></td><td><input id="bpUnit${i}" placeholder="pcs / kg / bottle"></td></tr>`).join('');
@@ -451,4 +456,36 @@ function renderAll(){renderDash();renderCash();renderStock();renderStaff();rende
 for(let id of ['cDate','pDate','sDate','xDate','attDate','crDate'])if(document.getElementById(id))set(id,today());
 set('cDate',today());renderAll();renderUserAccess();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+// Excel-style inline arithmetic for every editable numeric amount/quantity field.
+(function(){
+ function prepare(root){
+  (root||document).querySelectorAll('input[type="number"]:not([readonly])').forEach(el=>{
+   el.type='text'; el.inputMode='decimal'; el.dataset.inlineCalc='1';
+   if(!el.placeholder) el.placeholder='0 (ya 500+200+300)';
+   el.title='Calculation ke liye 500+200+300 likhein; field se bahar tap karein';
+  });
+ }
+ function calculateExpression(source){
+  const s=String(source).replace(/,/g,'').replace(/\s+/g,'');
+  if(!s || !/^[0-9.+\-*/()%]+$/.test(s)) return null;
+  let i=0;
+  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const op=s[i++],r=term();v=op==='+'?v+r:v-r;}return v;}
+  function term(){let v=factor();while(s[i]==='*'||s[i]==='/'){const op=s[i++],r=factor();if(op==='/'&&r===0)throw Error('Zero se divide nahi kar sakte');v=op==='*'?v*r:v/r;}return v;}
+  function factor(){if(s[i]==='+'){i++;return factor();}if(s[i]==='-'){i++;return -factor();}if(s[i]==='('){i++;const v=expr();if(s[i]!==')')throw Error('Bracket check karein');i++;return v;}let start=i;while(/[0-9.]/.test(s[i]||''))i++;if(start===i)throw Error('Calculation check karein');const v=Number(s.slice(start,i));if(!Number.isFinite(v))throw Error('Invalid number');return v;}
+  const result=expr();if(i!==s.length||!Number.isFinite(result))throw Error('Calculation check karein');return Math.round((result+Number.EPSILON)*100)/100;
+ }
+ prepare(document);
+ new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(node=>{if(node.nodeType===1){prepare(node);}}))).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('focusin',e=>{if(e.target.matches('input[data-inline-calc="1"]'))e.target.dataset.calcOriginal=e.target.value;});
+ document.addEventListener('focusout',e=>{
+  const el=e.target;if(!el.matches('input[data-inline-calc="1"]'))return;
+  const raw=el.value.trim();if(!raw)return;
+  if(/[+\-*/()%]/.test(raw)){
+   try{const result=calculateExpression(raw);if(result===null)return;el.value=String(result);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+   catch(err){el.setCustomValidity(err.message||'Calculation check karein');el.reportValidity();el.setCustomValidity('');}
+  }
+ },true);
+})();
+
+
 </script></body></html>
