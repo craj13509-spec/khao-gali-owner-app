@@ -80,7 +80,7 @@ label{font-size:12px;color:#53677a;font-weight:800;display:block;margin-bottom:6
 <div class="panel"><div class="formgrid"><div><label>Restaurant</label><input value="KHAO GALI" readonly></div><div><label>Reporting Month</label><input type="month" id="cogsMonth"></div><div><label>Prepared By</label><input id="cogsBy"></div><div><label>Net Food Sales</label><input type="number" id="foodSales" value="0"></div><div><label>Opening Stock Value</label><input type="number" id="openingStockValue" value="0"></div><div><label>Total Purchases Value</label><input type="number" id="purchaseValue" value="0"></div><div><label>Closing Stock Value</label><input type="number" id="closingStockValue" value="0"></div></div><div class="grid" id="cogsResult"></div><button class="btn" id="saveCogs">Save COGS</button></div>
 <div class="panel"><b>Purchase Register (vendor / invoice)</b><div class="formgrid"><div><label>Date</label><input type="date" id="crDate"></div><div><label>Vendor</label><input id="crVendor"></div><div><label>Invoice No.</label><input id="crInvoice"></div><div><label>Category</label><input id="crCategory"></div><div><label>Item</label><input id="crItem"></div><div><label>Amount</label><input type="number" id="crAmount"></div></div><button class="btn blue" id="addCogsPurchase">Add Purchase Record</button><div class="tablewrap"><table id="cogsPurchaseTable"></table></div></div></section>
 
-<section id="reports" class="view"><h2>Reports & Excel Download</h2><p class="sub">Kisi bhi section ke liye custom date range select karein</p><div class="panel"><div class="formgrid"><div><label>Report Section</label><select id="reportSection"><option value="dailycash">Daily Cash & MTD</option><option value="expenses">Expenses Report</option><option value="attendance">Attendance Report</option><option value="salary">Salary Report</option><option value="stock">Stock Register</option><option value="stocksummary">Stock Summary</option><option value="cogs">COGS Report</option><option value="complete">Complete Report (All Sections)</option></select></div><div><label>From Date</label><input type="date" id="reportFrom"></div><div><label>To Date</label><input type="date" id="reportTo"></div></div><div class="actions"><button class="btn" id="makeReport">Generate Report</button><button class="btn blue" id="downloadExcel">Download Selected Excel Report</button></div></div><p class="sub">Selected section ki ek formatted sheet; Complete Report mein har section ki alag sheet hogi.</p><div class="grid" id="reportMetrics"></div><div class="panel"><b>Expense Head Summary</b><div class="tablewrap"><table id="reportExpenseTable"></table></div></div><div class="panel"><b>Salary Summary</b><div class="tablewrap"><table id="reportSalaryTable"></table></div></div></section>
+<section id="reports" class="view"><h2>Reports & Excel Download</h2><p class="sub">Kisi bhi section ke liye custom date range select karein</p><div class="panel"><div class="formgrid"><div><label>Report Section</label><select id="reportSection"><option value="dailycash">Daily Cash & MTD</option><option value="dailysale">Daily Sale Report</option><option value="otherreports">Purchase, Cash Purchase, Cash Expense & Salary/Tip/Commission (Combined)</option><option value="expenses">Expenses Report</option><option value="attendance">Attendance Report</option><option value="salary">Salary Report</option><option value="stock">Stock Register</option><option value="stocksummary">Stock Summary</option><option value="cogs">COGS Report</option><option value="complete">Complete Report (All Sections)</option></select></div><div><label>From Date</label><input type="date" id="reportFrom"></div><div><label>To Date</label><input type="date" id="reportTo"></div></div><div class="actions"><button class="btn" id="makeReport">Generate Report</button><button class="btn blue" id="downloadExcel">Download Selected Excel Report</button></div></div><p class="sub">Selected section ki ek formatted sheet; Complete Report mein har section ki alag sheet hogi.</p><div class="grid" id="reportMetrics"></div><div class="panel"><b>Expense Head Summary</b><div class="tablewrap"><table id="reportExpenseTable"></table></div></div><div class="panel"><b>Salary Summary</b><div class="tablewrap"><table id="reportSalaryTable"></table></div></div></section>
 
 <section id="backup" class="view"><h2>Data Backup & Restore</h2><p class="sub">Phone change ya browser data clear hone se pehle backup download karein</p><div class="panel"><button class="btn" id="exportBackup">Download Full Backup</button><div class="formgrid"><div><label>Restore Backup JSON</label><input type="file" id="restoreFile" accept=".json,application/json"></div></div><button class="btn blue" id="restoreBackup">Restore Selected Backup</button><div class="note">Restore karne par current device ka app data backup file ke data se replace hoga. Pehle current backup download kar lena.</div><button class="btn red" id="clearAll">Delete All App Data</button></div></section>
 </section>
@@ -332,31 +332,73 @@ function exportExcelReport(){
  const cogsMonths=Object.entries(db.cogs||{}).filter(([m])=>m+'-01'<=to&&m+'-31'>=from).map(([m,c])=>{let cost=n(c.opening)+n(c.purchases)-n(c.closing);return {'Report Month':m,'Prepared By':c.by||'','Net Food Sales':n(c.sales),'Opening Stock Value':n(c.opening),'Total Purchases Value':n(c.purchases),'Closing Stock Value':n(c.closing),COGS:cost,'COGS %':n(c.sales)?cost/n(c.sales)*100:0}});
  const mtd=[{'From Date':from,'To Date':to,'Total Sale (Paytm+Card+Cash+Pending)':cashRows.reduce((a,x)=>a+x['Total Sale Today'],0),'Swiggy Sale':cashRows.reduce((a,x)=>a+x['Swiggy Sale'],0),'Zomato Sale':cashRows.reduce((a,x)=>a+x['Zomato Sale'],0),'Purchase':cashRows.reduce((a,x)=>a+x.Purchase+x['Cash Purchase'],0),'Vendor Cash Payment':cashRows.reduce((a,x)=>a+x['Vendor Cash Payment'],0),'All Expenses':expenses.reduce((a,x)=>a+x.Amount,0)}];
  const cogsCombined=[...cogsMonths.map(x=>({'Record Type':'COGS Summary',...x})),...cogsPurchases.map(x=>({'Record Type':'Purchase Detail',...x}))];
+ const sumCash=k=>cash.reduce((a,x)=>a+n(x[k]),0);
+ const dailySaleRows=cash.map(c=>({Date:c.date,'Paytm Sale':n(c.paytm),'Card Sale':n(c.card),'Cash Sale':n(c.cash),'Pending Bills':n(c.pending),'Total Sale (Including Pending Bills)':n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending),'Swiggy Sale':n(c.swiggy),'Zomato Sale':n(c.zomato),'ACTUAL SALE (All Channels)':n(c.paytm)+n(c.card)+n(c.cash)+n(c.pending)+n(c.swiggy)+n(c.zomato)}));
+ const purchaseRows=cash.map(c=>({Date:c.date,Purchase:n(c.purchase)}));
+ const cashPurchaseRows=cash.map(c=>({Date:c.date,'Cash Purchase':n(c.cashPurchase)}));
+ const cashExpenseRows=cash.map(c=>({Date:c.date,'Cash Expense':n(c.expense)}));
+ const salaryTipRows=cash.map(c=>({Date:c.date,'Salary / Tip / Commission':n(c.salary)}));
  const addDailyCashMtd=()=>{
-  const sumCash=k=>cash.reduce((a,x)=>a+n(x[k]),0);
-  const last=cash.length?cash[cash.length-1]:null;
+  const cashHeaders=Object.keys(cashRows[0]||{'Date':'','Opening Balance':''});
   const mtdRows=[
-   ['TOTAL SALE (Paytm + Card + Cash + Pending Bills)',cashRows.reduce((a,x)=>a+x['Total Sale Today'],0)],
-   ['PAYTM SALE',sumCash('paytm')],['CARD SALE',sumCash('card')],['CASH SALE',sumCash('cash')],
-   ['SWIGGY SALE',sumCash('swiggy')],['ZOMATO SALE',sumCash('zomato')],['PENDING BILLS',sumCash('pending')],
-   ['PURCHASE',sumCash('purchase')],['CASH PURCHASE',sumCash('cashPurchase')],['TOTAL PURCHASE',sumCash('purchase')+sumCash('cashPurchase')],
-   ['VENDOR CASH PAYMENT',sumCash('vendor')],['CASH EXPENSE',sumCash('expense')],['SALARY / TIP / COMMISSION',sumCash('salary')],
-   ['LAST DAY CLOSING CASH',last?cashCalc(last).close:0]
+   ['SALE',sumCash('paytm')+sumCash('card')+sumCash('cash')+sumCash('pending')],
+   ['PURCHASE',sumCash('purchase')+sumCash('cashPurchase')],
+   ['EXPENSE',sumCash('expense')],
+   ['SWIGGY',sumCash('swiggy')],
+   ['ZOMATO',sumCash('zomato')]
   ];
-  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['DAILY CASH & MTD REPORT'],['Period: '+from+' to '+to],Object.keys(cashRows[0]||{'Date':'','Opening Balance':''}),...cashRows.map(r=>Object.values(r)),[],['MTD SUMMARY'],['Period: '+from+' to '+to],['Particulars','Amount'],...mtdRows];
-  const ws=XLSX.utils.aoa_to_sheet(aoa),dailyCols=Object.keys(cashRows[0]||{'Date':'','Opening Balance':''}).length,lastCol=Math.max(dailyCols-1,1),mtdTitle=4+cashRows.length+1,mtdPeriod=mtdTitle+1,mtdHead=mtdTitle+2,mtdStart=mtdHead+1,lastRow=aoa.length-1;
-  ws['!cols']=Array.from({length:Math.max(dailyCols,2)},(_,i)=>({wch:i<2?24:19}));
+  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['DAILY CASH REPORT'],['Period: '+from+' to '+to],cashHeaders,...cashRows.map(r=>cashHeaders.map(h=>r[h]??'')),[],['MTD SUMMARY'],['Period: '+from+' to '+to],['PARTICULARS','AMOUNT'],...mtdRows];
+  const ws=XLSX.utils.aoa_to_sheet(aoa),cashHead=3,cashStart=4,mtdTitle=cashStart+cashRows.length+1,mtdPeriod=mtdTitle+1,mtdHead=mtdTitle+2,mtdStart=mtdHead+1;
+  const maxCols=Math.max(cashHeaders.length,2),lastCol=maxCols-1;
+  ws['!cols']=Array.from({length:maxCols},(_,i)=>({wch:i===0?16:Math.min(i<2?24:20,28)}));
   ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}},{s:{r:2,c:0},e:{r:2,c:lastCol}},{s:{r:mtdTitle,c:0},e:{r:mtdTitle,c:1}},{s:{r:mtdPeriod,c:0},e:{r:mtdPeriod,c:1}}];
-  const paint=(r,c,style)=>{const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=style};
-  for(let c=0;c<=lastCol;c++){paint(0,c,{fill:{fgColor:{rgb:'09243B'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center'}});paint(1,c,{fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center'}});paint(2,c,{fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center'}});paint(3,c,{fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center'},border:{bottom:{style:'thin',color:{rgb:'00866A'}}}})}
-  for(let c=0;c<2;c++){paint(mtdTitle,c,{fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center'}});paint(mtdPeriod,c,{fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center'}});paint(mtdHead,c,{fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center'},border:{bottom:{style:'thin',color:{rgb:'00866A'}}}})}
-  for(let r=4;r<=lastRow;r++)for(let c=0;c<Math.max(dailyCols,2);c++){const a=XLSX.utils.encode_cell({r,c});if(ws[a]){ws[a].s={font:{color:{rgb:'203448'}},alignment:{vertical:'center'},border:{bottom:{style:'hair',color:{rgb:'DCE5ED'}}}};if(typeof ws[a].v==='number')ws[a].s.numFmt='₹#,##0.00'}}
-  ws['!freeze']={xSplit:0,ySplit:4};ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:Math.max(3,3+cashRows.length),c:lastCol}})};
+  const cell=(r,c)=>XLSX.utils.encode_cell({r,c}),paint=(r,c,style)=>{const a=cell(r,c);if(ws[a])ws[a].s=style};
+  const dark={fill:{fgColor:{rgb:'123047'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center',vertical:'center'}};
+  const green={fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center',vertical:'center'}};
+  const pale={fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'},sz:10},alignment:{horizontal:'center',vertical:'center'}};
+  const head={fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{bottom:{style:'medium',color:{rgb:'00866A'}}}};
+  const body={font:{color:{rgb:'203448'}},alignment:{vertical:'center'},border:{bottom:{style:'thin',color:{rgb:'DCE5ED'}}}};
+  for(let c=0;c<maxCols;c++)paint(0,c,dark);
+  for(let c=0;c<maxCols;c++){paint(1,c,green);paint(2,c,pale)}
+  for(let c=0;c<cashHeaders.length;c++)paint(cashHead,c,head);
+  for(let r=cashStart;r<cashStart+cashRows.length;r++)for(let c=0;c<cashHeaders.length;c++){const a=cell(r,c);if(ws[a]){ws[a].s={...body};if(typeof ws[a].v==='number'&&c>0)ws[a].s.numFmt='₹#,##0.00'}}
+  for(let c=0;c<2;c++){paint(mtdTitle,c,green);paint(mtdPeriod,c,pale);paint(mtdHead,c,head)}
+  for(let r=mtdStart;r<mtdStart+mtdRows.length;r++){paint(r,0,{...body,font:{bold:true,color:{rgb:'123047'}}});paint(r,1,{...body,font:{bold:true,color:{rgb:'00866A'}},alignment:{horizontal:'right'},numFmt:'₹#,##0.00'})}
+  ws['!rows']=[];ws['!rows'][0]={hpt:28};[1,mtdTitle].forEach(r=>ws['!rows'][r]={hpt:24});[cashHead,mtdHead].forEach(r=>ws['!rows'][r]={hpt:30});
+  ws['!freeze']={xSplit:0,ySplit:cashHead+1};
+  ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:cashHead,c:0},e:{r:Math.max(cashHead,cashHead+cashRows.length),c:cashHeaders.length-1}})};
   XLSX.utils.book_append_sheet(wb,ws,'Daily Cash & MTD');
  };
- const map={expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]};
- if(section==='complete'){addDailyCashMtd();for(let k of ['expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows)}
+ const addOtherReports=()=>{
+  const blocks=[
+   {title:'PURCHASE REPORT',rows:cash.map(c=>[c.date,'Purchase',n(c.purchase),''])},
+   {title:'CASH PURCHASE REPORT',rows:cash.map(c=>[c.date,'Cash Purchase',n(c.cashPurchase),''])},
+   {title:'CASH EXPENSE REPORT',rows:cash.map(c=>[c.date,'Cash Expense',n(c.expense),''])},
+   {title:'SALARY / TIP / COMMISSION REPORT',rows:cash.map(c=>[c.date,'Salary / Tip / Commission',n(c.salary),''])}
+  ];
+  const aoa=[['KHAO GALI – SEC 60, GURUGRAM'],['PURCHASE, CASH PURCHASE, CASH EXPENSE & SALARY REPORT'],['Period: '+from+' to '+to]];
+  const sectionRows=[];
+  for(const b of blocks){aoa.push([], [b.title], ['Date','Particulars','Amount','Remarks']);const titleRow=aoa.length-2,headRow=aoa.length-1,start=aoa.length;for(const r of b.rows)aoa.push(r);sectionRows.push({titleRow,headRow,start,end:aoa.length-1});}
+  const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:16},{wch:34},{wch:18},{wch:28}];
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:3}},{s:{r:1,c:0},e:{r:1,c:3}},{s:{r:2,c:0},e:{r:2,c:3}},...sectionRows.map(x=>({s:{r:x.titleRow,c:0},e:{r:x.titleRow,c:3}}))];
+  const paint=(r,c,style)=>{const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=style};
+  const dark={fill:{fgColor:{rgb:'123047'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:16},alignment:{horizontal:'center',vertical:'center'}};
+  const green={fill:{fgColor:{rgb:'00866A'}},font:{bold:true,color:{rgb:'FFFFFF'},sz:13},alignment:{horizontal:'center',vertical:'center'}};
+  const pale={fill:{fgColor:{rgb:'EAF1F6'}},font:{bold:true,color:{rgb:'18344A'}},alignment:{horizontal:'center',vertical:'center'}};
+  const head={fill:{fgColor:{rgb:'DCEFEA'}},font:{bold:true,color:{rgb:'123047'}},alignment:{horizontal:'center',vertical:'center'},border:{bottom:{style:'medium',color:{rgb:'00866A'}}}};
+  for(let c=0;c<4;c++){paint(0,c,dark);paint(1,c,green);paint(2,c,pale)}
+  for(const b of sectionRows){for(let c=0;c<4;c++){paint(b.titleRow,c,green);paint(b.headRow,c,head)}for(let r=b.start;r<=b.end;r++)for(let c=0;c<4;c++){const a=XLSX.utils.encode_cell({r,c});if(ws[a]){ws[a].s={font:{color:{rgb:'203448'}},border:{bottom:{style:'thin',color:{rgb:'DCE5ED'}}},alignment:{vertical:'center'}};if(c===2){ws[a].s.numFmt='₹#,##0.00';ws[a].s.alignment={horizontal:'right',vertical:'center'}}}}}
+  ws['!rows']=[];ws['!rows'][0]={hpt:28};ws['!rows'][1]={hpt:24};
+  XLSX.utils.book_append_sheet(wb,ws,'Other Reports');
+ };
+ const map={
+  dailysale:[['Daily Sale',dailySaleRows]],
+  otherreports:[],
+  expenses:[['Expenses',expenses]],attendance:[['Attendance',attendance]],salary:[['Salary Summary',salary]],stock:[['Stock Register',stockRows]],stocksummary:[['Stock Summary',stockSummary]],cogs:[['COGS Report',cogsCombined]]
+ };
+ if(section==='complete'){addDailyCashMtd();for(let k of ['dailysale','expenses','attendance','salary','stock','stocksummary','cogs'])for(let [name,rows] of map[k])add(name,rows);addOtherReports()}
  else if(section==='dailycash'){addDailyCashMtd()}
+ else if(section==='otherreports'){addOtherReports()}
  else {let items=map[section];if(!items)return alert('Report section select karein');for(let [name,rows] of items)add(name,rows)}
  XLSX.writeFile(wb,`KHAO_GALI_${section.toUpperCase()}_${from}_TO_${to}.xlsx`);
 }
