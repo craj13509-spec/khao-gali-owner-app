@@ -258,6 +258,7 @@ function renderDash(){
  let todayPurchase=n(c.purchase)+n(c.cashPurchase),todaySalary=n(c.salary),todayAdvance=n(c.advancePaid),todayTotalExpense=todayPurchase+todayEx+todaySalary+todayAdvance,todayNet=todayEarning-todayTotalExpense;
  let mc=monthSum(db.cash,'date',m),me=monthSum(db.expenses,'date',m),sum=k=>mc.reduce((a,x)=>a+n(x[k]),0);
  let monthSale=sum('paytm')+sum('card')+sum('cash')+sum('pending')+sum('swiggy')+sum('zomato');
+ let monthPurchase=sum('purchase')+sum('cashPurchase');
  let monthEx=me.reduce((a,x)=>a+n(x.amount),0),cg=db.cogs[m]||{},cogsCost=n(cg.opening)+n(cg.purchases)-n(cg.closing);
  let estimatedProfit=n(cg.sales)-cogsCost-monthEx;
  document.getElementById('dashMetrics').innerHTML=[
@@ -269,6 +270,7 @@ function renderDash(){
  metric("Today's Expenses",money(todayEx)),
  metric("Cash in Hand (calculated)",money(cc.close)),
  metric("MTD Total Sale (incl. platforms)",money(monthSale)),
+ metric("MTD Purchase (Purchase + Cash Purchase)",money(monthPurchase)),
  metric("MTD Expenses",money(monthEx)),
  metric("MTD COGS",money(cogsCost)),
  metric("Estimated Profit*",money(estimatedProfit))
